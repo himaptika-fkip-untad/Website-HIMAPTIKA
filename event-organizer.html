@@ -242,6 +242,28 @@
         border-color: rgba(255, 241, 18, 0.45);
         outline: none;
       }
+      /* tombol kembali selalu di atas dan bisa diklik */
+      .back-link {
+        position: relative;
+        z-index: 10;
+        margin-bottom: 40px;
+        padding: 12px 20px; /* area sentuh lebih besar */
+        min-height: 44px;
+      }
+
+      /* semua dekorasi tidak menangkap klik, kecuali angka (untuk efek "mekar") */
+      .num-scene,
+      .num-glow,
+      .num-scene::after,
+      .num-sway,
+      .orbit,
+      .spark,
+      .float-card {
+        pointer-events: none;
+      }
+      .num-3d {
+        pointer-events: auto;
+      }
 
       .division-detail-content h2 {
         margin: 18px 0;
