@@ -892,17 +892,6 @@
         }
       }
 
-      /* Menu samping di HP (sesuaikan breakpoint dengan style.css kamu) */
-      @media (max-width: 960px) {
-        #mainNav {
-          background: rgba(var(--deep), 0.88);
-          -webkit-backdrop-filter: blur(24px) saturate(180%);
-          backdrop-filter: blur(24px) saturate(180%);
-          border-right: 1px solid var(--glass-edge);
-        }
-      }
-
-      /* Fallback tanpa backdrop-filter */
       @supports not (
         (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
       ) {
@@ -1325,7 +1314,7 @@
             <div class="hero-buttons">
               <a href="jadwal-seminar.html" class="tombol"> Jadwal Seminar </a>
 
-              <a href="pelayanan-akademik.html" class="tombol tombol-outline">
+              <a href="buku-kontrol.html" class="tombol tombol-outline">
                 Pelayanan akademik
               </a>
             </div>
@@ -1960,21 +1949,6 @@
           }
         });
       }
-
-      onAuthStateChanged(auth, (user) => {
-        clearTimeout(window.__authFallback);
-        const banner = document.getElementById("authBanner");
-        if (banner) banner.remove();
-
-        if (user) {
-          document.documentElement.style.visibility = "visible";
-        } else {
-          window.location.replace("login.html");
-        }
-      });
-
-      // Catatan: pengecekan login di browser hanya mengatur tampilan.
-      // Perlindungan data yang sebenarnya harus lewat aturan (rules) Firebase
     </script>
 
     <!-- JADWAL SEMINAR DARI GOOGLE SHEETS -->
@@ -2225,7 +2199,7 @@
         type.textContent = item.jenis || "Seminar Akademik";
 
         const title = document.createElement("h3");
-        title.textContent = item.judul || "Judul penelitian belum dicantumkan";
+        title.textContent = item.judul || "";
 
         const meta = document.createElement("div");
         meta.className = "home-seminar-meta";

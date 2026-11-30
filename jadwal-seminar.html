@@ -133,15 +133,6 @@
         }
       }
 
-      @media (max-width: 960px) {
-        #mainNav {
-          background: rgba(var(--deep), 0.88);
-          -webkit-backdrop-filter: blur(24px) saturate(180%);
-          backdrop-filter: blur(24px) saturate(180%);
-          border-right: 1px solid var(--glass-edge);
-        }
-      }
-
       .ico {
         width: 1.1em;
         height: 1.1em;
@@ -331,20 +322,6 @@
         color: var(--muted);
         font-size: 14px;
         line-height: 1.8;
-      }
-
-      .seminar-form-icon {
-        flex: 0 0 65px;
-        width: 65px;
-        height: 65px;
-        display: grid;
-        place-items: center;
-        border-radius: 17px;
-        color: var(--accent);
-        font-size: 30px;
-        background: rgba(255, 241, 18, 0.1);
-        border: 1px solid rgba(255, 241, 18, 0.3);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
       .seminar-submit {
@@ -563,6 +540,99 @@
           background: #1b1907;
         }
       }
+      .seminar-form-card {
+        display: block;
+      }
+      .seminar-form-head p {
+        max-width: 650px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .seminar-form label {
+        display: block;
+        margin: 18px 0 8px;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .seminar-form input,
+      .seminar-form select {
+        width: 100%;
+        padding: 13px 14px;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        color-scheme: dark;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--card-edge);
+        border-radius: 12px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .seminar-form input::placeholder {
+        color: rgba(255, 253, 240, 0.4);
+      }
+      .seminar-form select option {
+        color: #14120a;
+        background: #fffdf0;
+      }
+      .seminar-form input:focus,
+      .seminar-form select:focus {
+        outline: none;
+        border-color: rgba(255, 241, 18, 0.6);
+        background: rgba(255, 241, 18, 0.06);
+        box-shadow: 0 0 0 3px rgba(255, 241, 18, 0.18);
+      }
+      .seminar-form input:user-invalid,
+      .seminar-form select:user-invalid {
+        border-color: #ff7a6b;
+      }
+      .seminar-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .seminar-submit-full {
+        width: 100%;
+        margin-top: 24px;
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .seminar-submit-full:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .seminar-status {
+        margin-top: 16px;
+        padding: 14px 16px;
+        font-size: 14px;
+        line-height: 1.7;
+        border-radius: 12px;
+        border: 1px solid var(--card-edge);
+      }
+      .seminar-status[hidden] {
+        display: none;
+      }
+      .seminar-status.success {
+        background: rgba(255, 241, 18, 0.1);
+        border-color: rgba(255, 241, 18, 0.4);
+      }
+      .seminar-status.error {
+        color: #ffd2cc;
+        background: rgba(255, 122, 107, 0.12);
+        border-color: rgba(255, 122, 107, 0.5);
+      }
+      @media (max-width: 600px) {
+        .seminar-form-row {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+      }
     </style>
   </head>
   <script type="module">
@@ -680,40 +750,98 @@
 
       <section class="seminar-section">
         <div class="seminar-container">
-          <!-- FORM PENGAJUAN -->
-
+          <!-- 1. KARTU FORMULIR -->
           <div class="seminar-form-card">
-            <div class="seminar-form-icon">✎</div>
-
-            <div style="flex: 1">
-              <span class="seminar-section-label"> PENGAJUAN JADWAL </span>
-
+            <div class="seminar-form-head">
+              <span class="seminar-section-label">PENGAJUAN JADWAL</span>
               <h2>Ajukan Jadwal Seminar</h2>
-
               <p>
-                Mahasiswa yang akan melaksanakan Seminar Proposal atau Seminar
-                Hasil dapat mengirimkan informasi jadwal melalui formulir resmi
-                HIMAPTIKA. Pastikan seluruh data yang dimasukkan sudah benar.
+                Isi formulir di bawah ini. Pastikan seluruh data sudah benar
+                sebelum dikirim.
               </p>
             </div>
 
-            <a
-              class="seminar-submit"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSe99dZyNE2eTfzggQT6SgPL8W3F4zzjv4aacCoAzFfyvV0uoA/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Isi Formulir →
-            </a>
+            <form id="seminarForm" class="seminar-form" novalidate>
+              <label for="sNama">Nama Lengkap</label>
+              <input
+                type="text"
+                id="sNama"
+                required
+                autocomplete="name"
+                placeholder="Nama lengkap"
+              />
+
+              <label for="sNIM">NIM</label>
+              <input
+                type="text"
+                id="sNIM"
+                required
+                inputmode="numeric"
+                placeholder="NIM"
+              />
+
+              <label for="sAngkatan">Angkatan</label>
+              <select id="sAngkatan" required>
+                <option value="">Pilih angkatan</option>
+                <option>2022</option>
+                <option>2023</option>
+                <option>2024</option>
+                <option>2025</option>
+                <option>2026</option>
+              </select>
+
+              <label for="sJenis">Jenis Seminar</label>
+              <select id="sJenis" required>
+                <option value="">Pilih jenis seminar</option>
+                <option>Seminar Proposal</option>
+                <option>Seminar Hasil</option>
+              </select>
+
+              <div class="seminar-form-row">
+                <div>
+                  <label for="sTanggal">Tanggal Seminar</label>
+                  <input type="date" id="sTanggal" required />
+                </div>
+                <div>
+                  <label for="sWaktu">Waktu Seminar</label>
+                  <input type="time" id="sWaktu" required />
+                </div>
+              </div>
+
+              <label for="sRuangan">Ruangan</label>
+              <input
+                type="text"
+                id="sRuangan"
+                required
+                placeholder="Contoh: Ruang Seminar FKIP"
+              />
+
+              <label for="sPenguji1">Dosen Penguji I</label>
+              <input type="text" id="sPenguji1" required />
+
+              <label for="sPenguji2">Dosen Penguji II</label>
+              <input type="text" id="sPenguji2" required />
+
+              <label for="sPenguji3">Dosen Penguji III</label>
+              <input type="text" id="sPenguji3" />
+
+              <button type="submit" class="seminar-submit seminar-submit-full">
+                Kirim Jadwal
+              </button>
+              <div
+                id="seminarStatus"
+                class="seminar-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </form>
           </div>
 
-          <!-- DAFTAR JADWAL -->
-
+          <!-- 2. DAFTAR JADWAL -->
           <div class="seminar-section-heading">
-            <span class="seminar-section-label"> INFORMASI AKADEMIK </span>
-
+            <span class="seminar-section-label">INFORMASI AKADEMIK</span>
             <h2>Daftar Jadwal Seminar</h2>
-
             <p>
               Informasi jadwal seminar mahasiswa yang telah dikirimkan melalui
               Google Form HIMAPTIKA.
@@ -1132,6 +1260,81 @@
 
       const seminarList = document.getElementById("seminarList");
       const seminarCount = document.getElementById("seminarCount");
+      const SEMINAR_FORM_URL =
+        "https://docs.google.com/forms/d/e/1FAIpQLSe99dZyNE2eTfzggQT6SgPL8W3F4zzjv4aacCoAzFfyvV0uoA/formResponse";
+
+      // ISI dengan entry ID dari Google Form (cara di bawah)
+      const ENTRY = {
+        nama: "entry.89811134",
+        nim: "entry.1659013092",
+        angkatan: "entry.21502218",
+        jenis: "entry.2023333222",
+        tanggal: "entry.1401680274",
+        waktu: "entry.1031842865",
+        ruangan: "entry.1412989912",
+        penguji1: "entry.559904614",
+        penguji2: "entry.906738573",
+        penguji3: "entry.108165131",
+      };
+
+      const seminarForm = document.getElementById("seminarForm");
+      const seminarStatus = document.getElementById("seminarStatus");
+
+      function showSeminarStatus(type, message) {
+        seminarStatus.hidden = false;
+        seminarStatus.className = "seminar-status " + type;
+        seminarStatus.textContent = message;
+      }
+
+      seminarForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!seminarForm.checkValidity()) {
+          seminarForm.reportValidity();
+          return;
+        }
+
+        const v = (id) => document.getElementById(id).value.trim();
+        const data = new URLSearchParams();
+
+        data.append(ENTRY.nama, v("sNama"));
+        data.append(ENTRY.nim, v("sNIM"));
+        data.append(ENTRY.angkatan, v("sAngkatan"));
+        data.append(ENTRY.jenis, v("sJenis"));
+        data.append(ENTRY.tanggal, v("sTanggal")); // format 2026-11-25
+        data.append(ENTRY.waktu, v("sWaktu")); // format 09:09
+        data.append(ENTRY.ruangan, v("sRuangan"));
+        data.append(ENTRY.penguji1, v("sPenguji1"));
+        data.append(ENTRY.penguji2, v("sPenguji2"));
+        data.append(ENTRY.penguji3, v("sPenguji3"));
+
+        const button = seminarForm.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = "Mengirim...";
+        seminarStatus.hidden = true;
+
+        try {
+          await fetch(SEMINAR_FORM_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: data,
+          });
+          showSeminarStatus(
+            "success",
+            "Jadwal berhasil dikirim. Daftar di bawah akan diperbarui beberapa menit lagi.",
+          );
+          seminarForm.reset();
+        } catch (error) {
+          showSeminarStatus(
+            "error",
+            "Gagal mengirim. Periksa koneksi internet lalu coba lagi.",
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = "Kirim Jadwal";
+        }
+      });
 
       async function renderAllSeminars() {
         try {

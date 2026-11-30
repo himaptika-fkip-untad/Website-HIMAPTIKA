@@ -17830,3 +17830,69 @@ footer a:hover {
 :is(body, body.dark-mode) .home-seminar-student {
   border-top: 1px solid var(--card-edge);
 }
+/* =========================================================
+   DRAWER HP: TEMA GELAP + KUNING (berlaku untuk semua halaman)
+   Tempel PALING BAWAH supaya menimpa aturan drawer sebelumnya
+========================================================= */
+
+@media screen and (max-width: 768px) {
+
+  /* Latar drawer */
+  .site-header #mainNav,
+  body.dark-mode .site-header #mainNav {
+    background: rgba(13, 13, 10, 0.94) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border-right: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Logo + garis pemisah di dalam drawer */
+  .site-header #mainNav .drawer-brand {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+  }
+  .site-header #mainNav .drawer-brand h2 {
+    color: #fffdf0 !important;
+  }
+  .site-header #mainNav .drawer-brand p {
+    color: rgba(255, 253, 240, 0.72) !important;
+  }
+
+  /* Menu */
+  .site-header #mainNav a {
+    color: #fffdf0 !important;
+    background: transparent !important;
+    border-radius: 10px;
+  }
+  .site-header #mainNav a:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* Menu aktif: kuning, tanpa garis putih */
+  .site-header #mainNav a.active,
+  body.dark-mode .site-header #mainNav a.active {
+    color: #fff112 !important;
+    background: rgba(255, 241, 18, 0.12) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .site-header #mainNav a.active::after {
+    display: none !important;
+  }
+
+  /* Tombol Logout kuning */
+  .site-header #mainNav .logout-button {
+    width: 100%;
+    justify-content: center;
+    background: #fff112;
+    color: #14120a;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    font-weight: 700;
+  }
+  .site-header #mainNav .logout-button:hover {
+    background: #fff112;
+    color: #14120a;
+    filter: brightness(1.08);
+    box-shadow: 0 6px 18px rgba(255, 241, 18, 0.25);
+  }
+}
