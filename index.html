@@ -1925,13 +1925,10 @@
     </script>
 
     <!-- AUTENTIKASI DAN LOGOUT FIREBASE -->
+    <!-- LOGOUT FIREBASE -->
     <script type="module">
       import { auth } from "./js/firebase.js";
-
-      import {
-        onAuthStateChanged,
-        signOut,
-      } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+      import { signOut } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 
       const logoutButton = document.getElementById("logoutButton");
 
