@@ -32,21 +32,27 @@
     <meta property="og:url" content="https://GANTI_DOMAIN_KAMU/" />
 
     <script>
-      // Sembunyikan halaman sampai status login diketahui.
-      // Jika Firebase tidak membalas dalam 8 detik, halaman tetap ditampilkan dengan pesan.
       document.documentElement.style.visibility = "hidden";
+
       window.__authFallback = setTimeout(function () {
         document.documentElement.style.visibility = "visible";
+
+        if (document.getElementById("authBanner")) return;
+
         var b = document.createElement("div");
         b.id = "authBanner";
         b.setAttribute("role", "alert");
+
         b.style.cssText =
-          "padding:12px 20px;text-align:center;background:#26240a;color:#fffdf0;font:14px sans-serif;";
-        b.innerHTML =
-          'Gagal memverifikasi sesi. Periksa koneksi internet lalu <a href="" style="color:#fff112">muat ulang</a>.';
+          "padding:12px 20px;text-align:center;" +
+          "background:#26240a;color:#fffdf0;font:14px sans-serif;";
+
+        b.textContent = "Firebase belum merespons. Periksa koneksi internet.";
+
         document.body.prepend(b);
       }, 8000);
     </script>
+
     <link rel="stylesheet" href="style.css" />
 
     <style>
@@ -1928,10 +1934,48 @@
     <!-- LOGOUT FIREBASE -->
     <script type="module">
       import { auth } from "./js/firebase.js";
-      import { signOut } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+
+      import {
+        signOut,
+        onAuthStateChanged,
+      } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 
       const logoutButton = document.getElementById("logoutButton");
 
+      // Verifikasi sesi Firebase
+      onAuthStateChanged(
+        auth,
+
+        (user) => {
+          // Firebase sudah memberikan respons
+          clearTimeout(window.__authFallback);
+
+          // Hapus pesan error jika sebelumnya muncul
+          const banner = document.getElementById("authBanner");
+          if (banner) banner.remove();
+
+          // Tampilkan halaman
+          document.documentElement.style.visibility = "visible";
+
+          // Jika belum login, arahkan ke halaman login
+          if (!user) {
+            window.location.replace("login.html");
+            return;
+          }
+
+          console.log("Sesi Firebase berhasil diverifikasi.");
+        },
+
+        (error) => {
+          console.error("Gagal memverifikasi Firebase:", error);
+
+          clearTimeout(window.__authFallback);
+
+          document.documentElement.style.visibility = "visible";
+        },
+      );
+
+      // Logout
       if (logoutButton) {
         logoutButton.addEventListener("click", async () => {
           logoutButton.disabled = true;
@@ -1941,6 +1985,7 @@
             window.location.replace("login.html");
           } catch (error) {
             console.error("Gagal logout:", error);
+
             logoutButton.disabled = false;
             alert("Logout gagal. Coba lagi.");
           }
