@@ -6,16 +6,13 @@
     <title>LPJ Pelayanan Akademik | HIMAPTIKA FKIP UNTAD</title>
     <meta name="theme-color" content="#0d0d0a" />
     <link rel="icon" type="image/png" href="images/logo-himaptika.png" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="style.css" />
-
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -36,18 +33,15 @@
         --glass: rgba(30, 28, 6, 0.45);
         --card-edge: rgba(255, 255, 255, 0.14);
         --blur: blur(18px) saturate(170%);
-
         --home-ink: var(--text);
         --home-muted: var(--muted);
         --home-blue: var(--accent);
         --home-blue-dark: var(--text);
         --home-soft: transparent;
         --home-line: var(--card-edge);
-
         --font-display: "Bricolage Grotesque", system-ui, sans-serif;
         --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
       }
-
       body,
       body.dark-mode {
         position: relative;
@@ -55,7 +49,6 @@
         background: var(--bg);
         font-family: var(--font-body);
       }
-
       body::before,
       body::after {
         content: "";
@@ -81,7 +74,6 @@
         background: var(--glow-2);
         opacity: 0.9;
       }
-
       h1,
       h2,
       h3,
@@ -150,22 +142,11 @@
         }
       }
 
-      @media (max-width: 960px) {
-        #mainNav {
-          background: rgba(var(--deep), 0.88);
-          -webkit-backdrop-filter: blur(24px) saturate(180%);
-          backdrop-filter: blur(24px) saturate(180%);
-          border-right: 1px solid var(--glass-edge);
-        }
-      }
-
-      /* ============ HALAMAN LPJ ============ */
       .lpj-page {
         background: transparent;
         color: var(--text);
         min-height: 100vh;
       }
-
       .lpj-container {
         width: min(1180px, 100%);
         margin-inline: auto;
@@ -201,7 +182,6 @@
         align-items: center;
         gap: 45px;
       }
-
       .lpj-eyebrow {
         display: inline-flex;
         align-items: center;
@@ -212,7 +192,6 @@
         font-weight: 600;
         letter-spacing: 0.12em;
       }
-
       .lpj-hero h1 {
         margin-bottom: 20px;
         color: var(--text);
@@ -231,14 +210,12 @@
         color: var(--muted);
         line-height: 1.8;
       }
-
       .lpj-hero-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
         margin-top: 30px;
       }
-
       .lpj-button {
         display: inline-flex;
         align-items: center;
@@ -335,7 +312,7 @@
         }
       }
 
-      /* ---------- Kartu kaca (dipakai di banyak bagian) ---------- */
+      /* ---------- Kartu kaca ---------- */
       .lpj-summary-card,
       .lpj-sidebar,
       .lpj-document-section {
@@ -417,7 +394,6 @@
       .lpj-section-heading p {
         color: var(--muted);
       }
-
       .lpj-content-layout {
         display: grid;
         grid-template-columns: 250px 1fr;
@@ -465,18 +441,15 @@
       .lpj-sidebar-link:focus-visible {
         outline: 2px solid rgba(255, 241, 18, 0.6);
       }
-
       .lpj-content {
         min-width: 0;
       }
-
       .lpj-document-section {
         margin-bottom: 25px;
         padding: clamp(20px, 3vw, 30px);
         border-radius: 22px;
         scroll-margin-top: 110px;
       }
-
       .lpj-document-heading {
         display: flex;
         align-items: center;
@@ -510,7 +483,6 @@
         color: var(--muted);
         font-size: 13px;
       }
-
       .lpj-info-box {
         margin-bottom: 20px;
         padding: 22px;
@@ -554,7 +526,6 @@
         color: var(--text);
         font-size: 16px;
       }
-
       .lpj-coordinator-box {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -845,7 +816,6 @@
           grid-column: 1 / -1;
         }
       }
-
       @media (max-width: 650px) {
         .lpj-container {
           padding-inline: 20px;
@@ -873,7 +843,6 @@
           width: 100%;
         }
       }
-
       @media (prefers-reduced-motion: reduce) {
         .lpj-decoration-card {
           animation: none !important;
@@ -883,7 +852,6 @@
           transition: none;
         }
       }
-
       @supports not (
         (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
       ) {
@@ -911,7 +879,6 @@
         .lpj-summary {
           display: none !important;
         }
-
         body,
         body.dark-mode {
           background: #fff !important;
@@ -922,7 +889,6 @@
         .lpj-hero::before {
           display: none !important;
         }
-
         .lpj-page *,
         .lpj-page *::before {
           color: #000 !important;
@@ -932,7 +898,6 @@
           backdrop-filter: none !important;
           animation: none !important;
         }
-
         .lpj-hero {
           padding: 20px 0;
         }
@@ -940,7 +905,6 @@
         .lpj-content-layout {
           display: block;
         }
-
         .lpj-document-section,
         .lpj-program-card,
         .lpj-info-box,
@@ -951,7 +915,6 @@
           border-color: #999 !important;
           break-inside: avoid;
         }
-
         .lpj-table-wrapper {
           overflow: visible;
           border-color: #999;
@@ -974,6 +937,97 @@
         .lpj-table th,
         .lpj-table td {
           padding: 6px;
+        }
+      }
+
+      /* ===== Timpa sisa gaya LPJ lama dari style.css ===== */
+      .lpj-page .lpj-hero {
+        background: transparent;
+        min-height: 0;
+        margin-top: 0;
+        padding: clamp(76px, 10vw, 120px) 0 !important;
+      }
+      .lpj-page .lpj-hero h1 span {
+        color: var(--accent);
+      }
+      .lpj-page .lpj-eyebrow {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--accent);
+      }
+      .lpj-page .lpj-summary {
+        margin-top: 0;
+        padding-top: 20px;
+      }
+      .lpj-page .lpj-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      @media (max-width: 850px) {
+        .lpj-page .lpj-summary-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Mode gelap: jangan biarkan warna navy lama menimpa kaca */
+      body.dark-mode .lpj-page,
+      body.dark-mode .lpj-main-section {
+        background: transparent;
+      }
+      body.dark-mode .lpj-summary-card,
+      body.dark-mode .lpj-sidebar,
+      body.dark-mode .lpj-document-section {
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255, 241, 18, 0.07),
+            rgba(255, 255, 255, 0.025)
+          ),
+          var(--glass);
+        border-color: var(--card-edge);
+      }
+      body.dark-mode .lpj-info-box,
+      body.dark-mode .lpj-program-card {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--card-edge);
+      }
+      body.dark-mode .lpj-info-box p,
+      body.dark-mode .lpj-list {
+        color: var(--muted);
+      }
+
+      /* ===== Tabel: paksa kaca gelap (timpa latar putih dari style.css lama) ===== */
+      @media screen {
+        body .lpj-page .lpj-table-wrapper {
+          background: rgba(255, 255, 255, 0.03) !important;
+          border: 1px solid var(--card-edge) !important;
+        }
+        body .lpj-page .lpj-table,
+        body .lpj-page .lpj-table thead,
+        body .lpj-page .lpj-table tbody,
+        body .lpj-page .lpj-table tr {
+          background: transparent !important;
+        }
+        body .lpj-page .lpj-table th {
+          background: rgba(255, 241, 18, 0.12) !important;
+          color: var(--accent) !important;
+          border-bottom: 1px solid rgba(255, 241, 18, 0.3) !important;
+        }
+        body .lpj-page .lpj-table td {
+          background: transparent !important;
+          color: var(--muted) !important;
+          border-bottom: 1px solid var(--card-edge) !important;
+        }
+        body .lpj-page .lpj-table tbody tr:nth-child(even) td {
+          background: rgba(255, 255, 255, 0.035) !important;
+        }
+        body .lpj-page .lpj-table td a {
+          color: var(--accent) !important;
+        }
+        body .lpj-page .lpj-table tr.lpj-finance-total-row td {
+          background: rgba(255, 241, 18, 0.1) !important;
+          color: var(--accent) !important;
+          border-top: 1px solid rgba(255, 241, 18, 0.3) !important;
         }
       }
     </style>
@@ -1029,11 +1083,8 @@
         aria-expanded="false"
         type="button"
       >
-        <span></span>
-        <span></span>
-        <span></span>
+        <span></span><span></span><span></span>
       </button>
-
       <div class="brand">
         <img src="images/logo himaptika.png" alt="Logo HIMAPTIKA" />
         <div class="brand-text">
@@ -1041,7 +1092,6 @@
           <p>FKIP UNIVERSITAS TADULAKO</p>
         </div>
       </div>
-
       <nav id="mainNav">
         <div class="drawer-brand">
           <img src="images/logo himaptika.png" alt="Logo HIMAPTIKA" />
@@ -1050,7 +1100,6 @@
             <p>FKIP UNIVERSITAS TADULAKO</p>
           </div>
         </div>
-
         <a href="index.html">Beranda</a>
         <a href="tentang.html">Tentang</a>
         <a href="struktur-pengurus.html">Struktur Pengurus</a>
@@ -1058,7 +1107,6 @@
         <a href="informasi.html">Informasi</a>
         <a href="agenda.html">Agenda</a>
         <a href="kontak.html">Kontak</a>
-
         <button id="logoutButton" class="logout-button" type="button">
           Logout
         </button>
@@ -1070,39 +1118,30 @@
       <section class="lpj-hero">
         <div class="lpj-container">
           <div class="lpj-hero-content">
-            <span class="lpj-eyebrow">
-              <i class="fas fa-file-alt" aria-hidden="true"></i>
-              DOKUMEN PERTANGGUNGJAWABAN BIDANG
-            </span>
-
-            <h1>
-              Laporan Pertanggungjawaban
-              <span>Pelayanan Akademik</span>
-            </h1>
-
+            <span class="lpj-eyebrow"
+              ><i class="fas fa-file-alt" aria-hidden="true"></i> DOKUMEN
+              PERTANGGUNGJAWABAN BIDANG</span
+            >
+            <h1>Laporan Pertanggungjawaban <span>Pelayanan Akademik</span></h1>
             <p>
               Dokumentasi pelaksanaan tugas, program kerja, evaluasi, dan
               rekomendasi Bidang Pelayanan Akademik HIMAPTIKA FKIP Universitas
               Tadulako.
             </p>
-
             <div class="lpj-hero-actions">
-              <a href="#informasi-bidang" class="lpj-button lpj-button-primary">
-                <i class="fas fa-arrow-down" aria-hidden="true"></i>
-                Lihat Laporan
-              </a>
-
+              <a href="#informasi-bidang" class="lpj-button lpj-button-primary"
+                ><i class="fas fa-arrow-down" aria-hidden="true"></i> Lihat
+                Laporan</a
+              >
               <button
                 class="lpj-button lpj-button-outline"
                 onclick="window.print()"
                 type="button"
               >
-                <i class="fas fa-print" aria-hidden="true"></i>
-                Cetak LPJ
+                <i class="fas fa-print" aria-hidden="true"></i> Cetak LPJ
               </button>
             </div>
           </div>
-
           <div class="lpj-hero-decoration" aria-hidden="true">
             <div class="lpj-decoration-card">
               <i class="fas fa-graduation-cap"></i>
@@ -1125,10 +1164,9 @@
               <div>
                 <span>Tim Bidang</span>
                 <h3>6 Orang</h3>
-                <p>1 koordinator dan 5 anggota</p>
+                <p>1 ketua bidang dan 5 anggota</p>
               </div>
             </div>
-
             <div class="lpj-summary-card">
               <div class="lpj-summary-icon">
                 <i class="fas fa-list-check" aria-hidden="true"></i>
@@ -1136,18 +1174,17 @@
               <div>
                 <span>Program Kerja</span>
                 <h3>3 Program</h3>
-                <p>Program kerja bidang</p>
+                <p>Seluruhnya terlaksana</p>
               </div>
             </div>
-
             <div class="lpj-summary-card">
               <div class="lpj-summary-icon">
                 <i class="fas fa-book" aria-hidden="true"></i>
               </div>
               <div>
                 <span>Buku Kontrol</span>
-                <h3>41 Buku</h3>
-                <p>Jumlah buku yang terjual</p>
+                <h3>46 Paket</h3>
+                <p>Terjual dari 50 paket (92%)</p>
               </div>
             </div>
           </div>
@@ -1167,37 +1204,34 @@
           </div>
 
           <div class="lpj-content-layout">
-            <!-- SIDEBAR -->
             <aside class="lpj-sidebar">
               <h3>Daftar Isi</h3>
-
-              <a href="#informasi-bidang" class="lpj-sidebar-link active">
-                <span>01</span> Informasi Bidang
-              </a>
-              <a href="#anggota-bidang" class="lpj-sidebar-link">
-                <span>02</span> Data Anggota
-              </a>
-              <a href="#tugas-bidang" class="lpj-sidebar-link">
-                <span>03</span> Tugas Pokok dan Laporan
-              </a>
-              <a href="#program-kerja" class="lpj-sidebar-link">
-                <span>04</span> Program Kerja
-              </a>
-              <a href="#evaluasi" class="lpj-sidebar-link">
-                <span>05</span> Evaluasi
-              </a>
-              <a href="#rekomendasi" class="lpj-sidebar-link">
-                <span>06</span> Saran dan Rekomendasi
-              </a>
-              <a href="#keuangan" class="lpj-sidebar-link">
-                <span>07</span> Laporan Keuangan
-              </a>
-              <a href="#penutup" class="lpj-sidebar-link">
-                <span>08</span> Penutup
-              </a>
+              <a href="#informasi-bidang" class="lpj-sidebar-link active"
+                ><span>01</span> Informasi Bidang</a
+              >
+              <a href="#anggota-bidang" class="lpj-sidebar-link"
+                ><span>02</span> Data Anggota</a
+              >
+              <a href="#tugas-bidang" class="lpj-sidebar-link"
+                ><span>03</span> Tugas Pokok dan Laporan</a
+              >
+              <a href="#program-kerja" class="lpj-sidebar-link"
+                ><span>04</span> Program Kerja</a
+              >
+              <a href="#evaluasi" class="lpj-sidebar-link"
+                ><span>05</span> Evaluasi</a
+              >
+              <a href="#rekomendasi" class="lpj-sidebar-link"
+                ><span>06</span> Saran dan Rekomendasi</a
+              >
+              <a href="#keuangan" class="lpj-sidebar-link"
+                ><span>07</span> Laporan Keuangan</a
+              >
+              <a href="#penutup" class="lpj-sidebar-link"
+                ><span>08</span> Penutup</a
+              >
             </aside>
 
-            <!-- ISI DOKUMEN -->
             <div class="lpj-content">
               <!-- 01 INFORMASI BIDANG -->
               <section class="lpj-document-section" id="informasi-bidang">
@@ -1208,17 +1242,14 @@
                     <p>Gambaran umum Bidang Pelayanan Akademik.</p>
                   </div>
                 </div>
-
                 <div class="lpj-info-box">
                   <h3>Pelayanan Akademik</h3>
-
                   <p>
                     Bidang Pelayanan Akademik merupakan salah satu bidang dalam
                     kepengurusan HIMAPTIKA FKIP Universitas Tadulako yang
                     berfokus pada pengembangan dan peningkatan kualitas akademik
                     mahasiswa Pendidikan Matematika.
                   </p>
-
                   <p>
                     Bidang ini berupaya menghadirkan program dan layanan yang
                     dapat membantu mahasiswa dalam memperoleh informasi
@@ -1229,69 +1260,52 @@
                 </div>
               </section>
 
-              <!-- 02 DATA ANGGOTA -->
+              <!-- 02 s.d. 07 -->
               <section class="lpj-document-section" id="anggota-bidang">
                 <div class="lpj-document-heading">
                   <span>02</span>
                   <div>
                     <h2>Data Anggota Bidang</h2>
-                    <p>Identitas koordinator dan anggota.</p>
+                    <p>Identitas ketua bidang dan anggota.</p>
                   </div>
                 </div>
-
                 <div class="lpj-member-group">
-                  <h3>1. Koordinator</h3>
-
+                  <h3>1. Ketua Bidang</h3>
                   <div class="lpj-coordinator-box">
                     <div class="lpj-member-detail">
-                      <span>Nama</span>
-                      <strong>Aril Thandy Angka</strong>
+                      <span>Nama</span><strong>Aril Thandy Angka</strong>
                     </div>
-
                     <div class="lpj-member-detail">
-                      <span>Stambuk</span>
-                      <strong>A 231 24 080</strong>
+                      <span>Stambuk</span><strong>A 231 24 080</strong>
                     </div>
-
                     <div class="lpj-member-detail">
-                      <span>Alamat</span>
-                      <strong>Jl. Roviga</strong>
+                      <span>Alamat</span><strong>Jl. Roviga</strong>
                     </div>
-
                     <div class="lpj-member-detail">
-                      <span>Nomor Handphone</span>
-                      <strong>0815-2833-9511</strong>
+                      <span>Nomor Handphone</span
+                      ><strong>0815-2833-9511</strong>
                     </div>
-
                     <div class="lpj-member-detail">
-                      <span>Email</span>
-                      <strong>Arilthandyangka45@gmail.com</strong>
+                      <span>Email</span
+                      ><strong>Arilthandyangka45@gmail.com</strong>
                     </div>
-
                     <div class="lpj-member-detail">
-                      <span>Media Sosial</span>
-                      <strong>
-                        <a
-                          href="https://www.instagram.com/ziellile/"
+                      <span>Media Sosial</span
+                      ><strong
+                        ><a
+                          href="https://www.instagram.com/zielille/"
                           target="_blank"
                           rel="noopener noreferrer"
                           class="lpj-instagram-link"
-                        >
-                          <i class="fab fa-instagram" aria-hidden="true"></i>
-                          Instagram
-                          <i
-                            class="fas fa-arrow-up-right-from-square"
-                            aria-hidden="true"
-                          ></i>
-                        </a>
-                      </strong>
+                          ><i class="fab fa-instagram" aria-hidden="true"></i>
+                          @zielille</a
+                        ></strong
+                      >
                     </div>
                   </div>
                 </div>
-
                 <div class="lpj-member-group">
                   <h3>2. Anggota</h3>
-
                   <div class="lpj-table-wrapper">
                     <table class="lpj-table lpj-member-table">
                       <thead>
@@ -1305,7 +1319,6 @@
                           <th>Media Sosial</th>
                         </tr>
                       </thead>
-
                       <tbody>
                         <tr>
                           <td>1</td>
@@ -1313,20 +1326,19 @@
                           <td>A 231 25 20 060</td>
                           <td>Tinggede</td>
                           <td>0838-4364-3594</td>
-                          <td>mohrisqi230@gmail.com</td>
+                          <td>Mohrisqi230@gmail.com</td>
                           <td>
                             <a
                               href="https://www.instagram.com/es.kik0oo/"
                               target="_blank"
                               rel="noopener noreferrer"
                               class="lpj-instagram-link"
-                            >
-                              <i
+                              ><i
                                 class="fab fa-instagram"
                                 aria-hidden="true"
                               ></i>
-                              Instagram
-                            </a>
+                              @es.kik0oo</a
+                            >
                           </td>
                         </tr>
                         <tr>
@@ -1342,64 +1354,19 @@
                               target="_blank"
                               rel="noopener noreferrer"
                               class="lpj-instagram-link"
-                            >
-                              <i
+                              ><i
                                 class="fab fa-instagram"
                                 aria-hidden="true"
                               ></i>
-                              Instagram
-                            </a>
+                              @delasft.z</a
+                            >
                           </td>
                         </tr>
                         <tr>
                           <td>3</td>
-                          <td>Putriana</td>
-                          <td>A 231 24 065</td>
-                          <td>-</td>
-                          <td>0853-1404-6312</td>
-                          <td>uttianzyx@gmail.com</td>
-                          <td>
-                            <a
-                              href="https://www.instagram.com/ptri_an4/"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="lpj-instagram-link"
-                            >
-                              <i
-                                class="fab fa-instagram"
-                                aria-hidden="true"
-                              ></i>
-                              Instagram
-                            </a>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>4</td>
-                          <td>Nur Anadya Putri</td>
-                          <td>A 231 25 20 057</td>
-                          <td>-</td>
-                          <td>0821-9471-6244</td>
-                          <td>nuranadyaputri@gmail.com</td>
-                          <td>
-                            <a
-                              href="https://www.instagram.com/nurandyptr_/"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="lpj-instagram-link"
-                            >
-                              <i
-                                class="fab fa-instagram"
-                                aria-hidden="true"
-                              ></i>
-                              Instagram
-                            </a>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>5</td>
                           <td>Nur Fadhilah</td>
-                          <td>A 231 25 10 001</td>
-                          <td>-</td>
+                          <td>A 231 26 10 001</td>
+                          <td>Jl. Lagarutu</td>
                           <td>0831-3237-4108</td>
                           <td>nf030207@gmail.com</td>
                           <td>
@@ -1408,13 +1375,54 @@
                               target="_blank"
                               rel="noopener noreferrer"
                               class="lpj-instagram-link"
-                            >
-                              <i
+                              ><i
                                 class="fab fa-instagram"
                                 aria-hidden="true"
                               ></i>
-                              Instagram
-                            </a>
+                              @fadilaaa_dilaa</a
+                            >
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>4</td>
+                          <td>Putriana</td>
+                          <td>A 231 24 065</td>
+                          <td>Jl. Soekarno Hatta</td>
+                          <td>0853-1404-6312</td>
+                          <td>uttianzyx@gmail.com</td>
+                          <td>
+                            <a
+                              href="https://www.instagram.com/ptri_an4/"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="lpj-instagram-link"
+                              ><i
+                                class="fab fa-instagram"
+                                aria-hidden="true"
+                              ></i>
+                              @ptri_an4</a
+                            >
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>5</td>
+                          <td>Nur Anadya Putri</td>
+                          <td>A 231 25 20 057</td>
+                          <td>Jl. malontara pengawu</td>
+                          <td>0821-9471-6244</td>
+                          <td>nuranadyaputri@gmail.com</td>
+                          <td>
+                            <a
+                              href="https://www.instagram.com/nurandyptr_/"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="lpj-instagram-link"
+                              ><i
+                                class="fab fa-instagram"
+                                aria-hidden="true"
+                              ></i>
+                              @nurandyptr_</a
+                            >
                           </td>
                         </tr>
                       </tbody>
@@ -1422,58 +1430,116 @@
                   </div>
                 </div>
               </section>
-
-              <!-- 03 TUGAS POKOK -->
               <section class="lpj-document-section" id="tugas-bidang">
                 <div class="lpj-document-heading">
                   <span>03</span>
                   <div>
-                    <h2>Tugas Pokok dan Pelaksanaan</h2>
-                    <p>Rincian tugas pokok dan laporan pelaksanaannya.</p>
+                    <h2>Rincian dan Laporan Pelaksanaan Tugas Pokok</h2>
+                    <p>
+                      Rincian tugas pokok dan laporan pelaksanaan tiap program.
+                    </p>
                   </div>
                 </div>
-
                 <div class="lpj-info-box">
-                  <h3>Rincian Tugas Pokok</h3>
-
-                  <ol class="lpj-list">
-                    <li>
-                      Merancang dan melaksanakan program kerja yang berkaitan
-                      dengan pengembangan akademik mahasiswa.
-                    </li>
-                    <li>
-                      Menyediakan fasilitas dan informasi pendukung kebutuhan
-                      akademik mahasiswa.
-                    </li>
-                    <li>
-                      Mendorong peningkatan kemampuan mahasiswa dalam bidang
-                      akademik dan karya ilmiah.
-                    </li>
-                    <li>
-                      Menjalin koordinasi dengan pihak terkait dalam pelaksanaan
-                      kegiatan akademik.
-                    </li>
-                    <li>
-                      Melakukan evaluasi terhadap pelaksanaan program kerja
-                      bidang.
-                    </li>
-                  </ol>
-                </div>
-
-                <div class="lpj-info-box">
-                  <h3>Laporan Pelaksanaan</h3>
-
+                  <h3>1. Pelayanan Buku Kontrol</h3>
+                  <h4>Rincian</h4>
                   <p>
-                    Dalam menjalankan tugas pokoknya, Bidang Pelayanan Akademik
-                    melaksanakan kegiatan berdasarkan program kerja yang telah
-                    direncanakan. Pelaksanaan dilakukan melalui koordinasi
-                    antaranggota serta penyesuaian terhadap kondisi dan
-                    kebutuhan mahasiswa.
+                    Pelayanan Buku Kontrol merupakan program kerja Bidang
+                    Pelayanan Akademik HIMAPTIKA yang bertujuan menyediakan
+                    sarana pendukung bagi mahasiswa Program Studi Pendidikan
+                    Matematika dalam menjalani proses akademik, khususnya
+                    seminar proposal, seminar hasil, dan bimbingan tugas akhir.
+                    Buku kontrol berfungsi sebagai media pencatatan yang
+                    membantu mahasiswa mendokumentasikan setiap konsultasi
+                    dengan dosen pembimbing, mulai dari tanggal bimbingan,
+                    materi yang dibahas, hingga arahan perbaikan. Dengan
+                    pencatatan yang tertib, mahasiswa dapat memantau
+                    perkembangan kemajuan studinya secara lebih terstruktur dan
+                    sistematis. Pengadaan dilakukan oleh bidang, kemudian buku
+                    ditawarkan dan dijual kepada mahasiswa yang membutuhkan.
+                  </p>
+                  <h4>Laporan</h4>
+                  <p>
+                    Program Pelayanan Buku Kontrol dilaksanakan mulai 06 Agustus
+                    2026 sampai 26 November 2026. Bidang mencetak 50 Paket buku
+                    kontrol, dan 46 Paket (92%) terjual kepada mahasiswa Program
+                    Studi Pendidikan Matematika FKIP Universitas Tadulako yang
+                    telah mengikuti LDK dan dinyatakan lulus pengkaderan, sesuai
+                    ketentuan keanggotaan HIMAPTIKA. Harga jual Rp 10.000 per
+                    paket, Sisa 4 paket (8%) berada di bawah penguasaan bidang
+                    dan diserahkan ke kepengurusan berikutnya.
+                  </p>
+                </div>
+                <div class="lpj-info-box">
+                  <h3>2. HIMAPTIKA Mengajar</h3>
+                  <h4>Rincian</h4>
+                  <p>
+                    HIMAPTIKA Mengajar merupakan program kerja yang bertujuan
+                    untuk menumbuhkan kepedulian serta meningkatkan kontribusi
+                    anggota HIMAPTIKA dalam bidang pendidikan melalui kegiatan
+                    berbagi ilmu dan pendampingan belajar kepada peserta didik.
+                    Dalam pelaksanaannya, anggota HIMAPTIKA berperan sebagai
+                    pengajar sekaligus pendamping belajar, khususnya dalam mata
+                    pelajaran matematika. Melalui kegiatan ini, diharapkan
+                    peserta didik dapat meningkatkan pemahaman serta minat
+                    belajar terhadap matematika. Selain itu, program kerja ini
+                    juga menjadi wadah bagi anggota HIMAPTIKA untuk
+                    mengembangkan kemampuan mengajar, berkomunikasi, dan bekerja
+                    sama dalam tim, sekaligus mengimplementasikan ilmu
+                    pengetahuan yang telah diperoleh selama perkuliahan.
+                  </p>
+                  <h4>Laporan</h4>
+                  <p>
+                    Program kerja HIMAPTIKA Mengajar terlaksana pada Kamis, 18
+                    Juni 2026 di SDN 4 Labuan, Desa Labuan. Kegiatan ini
+                    ditujukan kepada siswa-siswi SDN 4 Labuan dan dilaksanakan
+                    oleh anggota HIMAPTIKA sebagai pengajar dan pendamping
+                    belajar. Program ini terlaksana sesuai dengan rancangan yang
+                    telah disusun oleh panitia.
+                  </p>
+                </div>
+                <div class="lpj-info-box">
+                  <h3>3. Seminar HIMAPTIKA</h3>
+                  <h4>Rincian</h4>
+                  <p>
+                    Program Seminar HIMAPTIKA merupakan kegiatan yang bertujuan
+                    untuk meningkatkan wawasan, pengetahuan, dan kemampuan
+                    akademik mahasiswa, khususnya dalam bidang kepenulisan
+                    ilmiah dan pengembangan kreativitas mahasiswa. Kegiatan ini
+                    dilaksanakan melalui penyelenggaraan seminar yang
+                    menghadirkan pemateri berkompeten untuk memberikan materi,
+                    pemahaman, serta wawasan terkait penyusunan karya ilmiah dan
+                    strategi menghasilkan karya yang berkualitas. Melalui
+                    kegiatan ini, diharapkan mahasiswa dapat meningkatkan
+                    pemahaman mengenai penulisan karya ilmiah, memperoleh
+                    informasi terkait peluang pengembangan prestasi akademik,
+                    serta termotivasi untuk menghasilkan karya yang inovatif dan
+                    bermanfaat.
+                  </p>
+                  <h4>Laporan</h4>
+                  <p>
+                    Program kerja Seminar HIMAPTIKA telah terlaksana dengan
+                    mengangkat tema “From Idea to Impact: Membangun Kemampuan
+                    Mahasiswa dalam Menghasilkan Karya Ilmiah Berkualitas”.
+                    Kegiatan ini dilaksanakan sebagai salah satu upaya untuk
+                    menambah wawasan dan meningkatkan pemahaman mahasiswa
+                    mengenai kepenulisan ilmiah. Dalam pelaksanaannya, seminar
+                    menghadirkan pemateri yang memberikan materi serta
+                    penjelasan terkait bagaimana mengembangkan ide, menyusun,
+                    dan menghasilkan karya ilmiah yang baik dan berkualitas.
+                    Kegiatan ini ditujukan kepada mahasiswa Program Studi
+                    Pendidikan Matematika FKIP Universitas Tadulako. Melalui
+                    seminar ini, mahasiswa mendapatkan pengetahuan tambahan
+                    mengenai kepenulisan ilmiah serta gambaran tentang
+                    pentingnya mengembangkan ide dan kreativitas dalam dunia
+                    akademik. Dengan terlaksananya kegiatan ini, diharapkan
+                    mahasiswa tidak hanya memperoleh pemahaman secara teori,
+                    tetapi juga terdorong untuk mulai mengembangkan gagasan dan
+                    menuangkannya ke dalam bentuk karya ilmiah yang dapat
+                    memberikan manfaat.
                   </p>
                 </div>
               </section>
-
-              <!-- 04 PROGRAM KERJA -->
               <section class="lpj-document-section" id="program-kerja">
                 <div class="lpj-document-heading">
                   <span>04</span>
@@ -1484,199 +1550,347 @@
                     </p>
                   </div>
                 </div>
-
-                <!-- PROGRAM 1 -->
-                <article class="lpj-program-card" id="program-buku-kontrol">
+                <article class="lpj-program-card" id="program-1">
                   <div class="lpj-program-top">
-                    <span class="lpj-program-number">PROGRAM 01</span>
-                    <span class="lpj-status status-running">Berjalan</span>
+                    <span class="lpj-program-number">PROGRAM 01</span
+                    ><span class="lpj-status status-done">Terlaksana</span>
                   </div>
-
-                  <h3>Pengadaan Buku Kontrol</h3>
-
-                  <p>
-                    Program pengadaan Buku Kontrol ditujukan untuk membantu
-                    mahasiswa dalam mencatat perkembangan kegiatan bimbingan dan
-                    pelaksanaan tugas akhir.
-                  </p>
-
+                  <h3>Pelayanan Buku Kontrol</h3>
+                  <div class="lpj-program-data">
+                    <div><span>Dicetak</span><strong>50 Paket</strong></div>
+                    <div>
+                      <span>Terjual</span><strong>46 Paket (92%)</strong>
+                    </div>
+                    <div>
+                      <span>Harga Jual</span
+                      ><strong>Rp 10.000 per paket</strong>
+                    </div>
+                    <div>
+                      <span>Periode</span
+                      ><strong>6 Agustus – 26 November 2026</strong>
+                    </div>
+                  </div>
+                  <div class="lpj-program-detail">
+                    <h4>Rancangan</h4>
+                    <p>
+                      Program kerja Pengadaan Buku Kontrol dirancang sebagai
+                      salah satu bentuk pelayanan akademik HIMAPTIKA dalam
+                      menyediakan fasilitas penunjang bagi mahasiswa Program
+                      Studi Pendidikan Matematika FKIP Universitas Tadulako.
+                      Kegiatan ini direncanakan melalui pendataan kebutuhan
+                      mahasiswa, penyusunan dan penyesuaian format buku kontrol,
+                      pengadaan serta pencetakan buku, hingga proses penjualan
+                      kepada mahasiswa yang membutuhkan. Buku kontrol ini
+                      diperuntukkan bagi mahasiswa sebagai media pencatatan dan
+                      pemantauan perkembangan proses akademik, khususnya dalam
+                      pelaksanaan seminar proposal, seminar hasil, dan bimbingan
+                      tugas akhir.
+                    </p>
+                    <h4>Pelaksanaan</h4>
+                    <p>
+                      Program kerja Pengadaan Buku Kontrol telah terlaksana
+                      melalui penyediaan dan penjualan buku kontrol kepada
+                      mahasiswa Program Studi Pendidikan Matematika. Dalam
+                      pelaksanaannya, buku kontrol yang telah berhasil terjual
+                      sebanyak 46 eksemplar. Kegiatan ini menjadi salah satu
+                      bentuk pelayanan HIMAPTIKA dalam membantu memenuhi
+                      kebutuhan mahasiswa terhadap fasilitas penunjang proses
+                      akademik, khususnya dalam pelaksanaan seminar dan
+                      bimbingan tugas akhir.
+                    </p>
+                  </div>
+                </article>
+                <article class="lpj-program-card" id="program-2">
+                  <div class="lpj-program-top">
+                    <span class="lpj-program-number">PROGRAM 02</span
+                    ><span class="lpj-status status-done">Terlaksana</span>
+                  </div>
+                  <h3>HIMAPTIKA Mengajar</h3>
                   <div class="lpj-program-data">
                     <div>
-                      <span>Jumlah Terjual</span>
-                      <strong>41 Buku</strong>
+                      <span>Tanggal</span><strong>Kamis, 18 Juni 2026</strong>
                     </div>
                     <div>
-                      <span>Perkembangan</span>
-                      <strong>Berjalan</strong>
+                      <span>Lokasi</span
+                      ><strong>SDN 4 Labuan, Desa Labuan</strong>
                     </div>
                   </div>
-
                   <div class="lpj-program-detail">
                     <h4>Rancangan</h4>
                     <p>
-                      Pengadaan Buku Kontrol dirancang sebagai fasilitas
-                      pendukung bagi mahasiswa dalam mencatat dan memantau
-                      perkembangan bimbingan serta pelaksanaan tugas akhir.
+                      Program kerja HIMAPTIKA Mengajar dirancang sebagai salah
+                      satu bentuk kontribusi HIMAPTIKA dalam bidang pendidikan
+                      melalui kegiatan pembelajaran dan pendampingan kepada
+                      peserta didik. Kegiatan ini direncanakan dengan melibatkan
+                      anggota HIMAPTIKA sebagai pengajar yang berperan dalam
+                      menyampaikan materi pembelajaran, khususnya bidang
+                      matematika. Tahapan kegiatan meliputi penentuan lokasi dan
+                      sasaran kegiatan, koordinasi dengan pihak terkait,
+                      persiapan materi pembelajaran, pembagian tugas anggota
+                      yang terlibat, serta pelaksanaan kegiatan belajar
+                      mengajar. Melalui program ini, diharapkan dapat memberikan
+                      kontribusi dalam meningkatkan pemahaman peserta didik
+                      sekaligus menjadi sarana bagi anggota HIMAPTIKA untuk
+                      mengembangkan kemampuan mengajar dan keterampilan
+                      komunikasi.
                     </p>
-
                     <h4>Pelaksanaan</h4>
                     <p>
-                      Program telah berjalan selama kurang lebih tiga bulan
-                      dengan jumlah buku yang terjual sebanyak 35 buku.
+                      Program kerja HIMAPTIKA Mengajar telah terlaksana melalui
+                      kegiatan pembelajaran secara langsung di lingkungan
+                      sekolah dengan melibatkan anggota HIMAPTIKA sebagai
+                      pengajar. Kegiatan ini dilaksanakan dalam bentuk
+                      penyampaian materi dan pendampingan belajar kepada peserta
+                      didik, khususnya dalam bidang matematika. Pelaksanaan
+                      kegiatan dilakukan sebagai bentuk kontribusi mahasiswa
+                      Pendidikan Matematika dalam mendukung proses pembelajaran
+                      di sekolah sekaligus memberikan pengalaman bagi anggota
+                      HIMAPTIKA dalam menerapkan ilmu pengetahuan dan kemampuan
+                      mengajar secara langsung.
                     </p>
                   </div>
                 </article>
-
-                <!-- PROGRAM 2 -->
-                <article
-                  class="lpj-program-card"
-                  id="program-himaptika-mengajar"
-                >
+                <article class="lpj-program-card" id="program-3">
                   <div class="lpj-program-top">
-                    <span class="lpj-program-number">PROGRAM 02</span>
-                    <span class="lpj-status status-done">Terlaksana</span>
+                    <span class="lpj-program-number">PROGRAM 03</span
+                    ><span class="lpj-status status-done">Terlaksana</span>
                   </div>
-
-                  <h3>HIMAPTIKA Mengajar</h3>
-
-                  <p>
-                    HIMAPTIKA Mengajar merupakan program pengabdian yang
-                    memberikan kesempatan kepada mahasiswa untuk berbagi ilmu
-                    pengetahuan dan pengalaman belajar.
-                  </p>
-
-                  <div class="lpj-program-detail">
-                    <h4>Rancangan</h4>
-                    <p>
-                      Program ini dirancang sebagai wadah pengabdian mahasiswa
-                      melalui kegiatan berbagi ilmu pengetahuan dan pengalaman
-                      belajar kepada peserta didik.
-                    </p>
-
-                    <h4>Pelaksanaan</h4>
-                    <p>
-                      Program telah dilaksanakan melalui kegiatan turun langsung
-                      ke sekolah sebagai bentuk kontribusi mahasiswa dalam
-                      bidang pendidikan.
-                    </p>
-                  </div>
-                </article>
-
-                <!-- PROGRAM 3 -->
-                <article class="lpj-program-card" id="program-seminar">
-                  <div class="lpj-program-top">
-                    <span class="lpj-program-number">PROGRAM 03</span>
-                    <span class="lpj-status status-check"
-                      >Perlu dilengkapi</span
-                    >
-                  </div>
-
                   <h3>Seminar HIMAPTIKA</h3>
-
-                  <p>
-                    Program seminar dirancang sebagai wadah pengembangan
-                    wawasan, pengetahuan, dan kemampuan akademik mahasiswa.
-                  </p>
-
+                  <div class="lpj-program-data">
+                    <div>
+                      <span>Tema</span><strong>From Idea to Impact</strong>
+                    </div>
+                  </div>
                   <div class="lpj-program-detail">
                     <h4>Rancangan</h4>
                     <p>
-                      Seminar HIMAPTIKA dirancang untuk memberikan wawasan
-                      kepada mahasiswa serta meningkatkan pemahaman dan
-                      kemampuan dalam bidang akademik dan karya ilmiah.
+                      Program kerja Seminar HIMAPTIKA dirancang sebagai salah
+                      satu upaya untuk meningkatkan wawasan dan kemampuan
+                      akademik mahasiswa, khususnya dalam bidang kepenulisan
+                      ilmiah. Kegiatan ini direncanakan dengan mengangkat tema
+                      “From Idea to Impact: Membangun Kemampuan Mahasiswa dalam
+                      Menghasilkan Karya Ilmiah Berkualitas”. Pelaksanaan
+                      kegiatan dirancang dalam bentuk seminar edukatif dengan
+                      menghadirkan pemateri yang memiliki kompetensi di bidang
+                      terkait. Tahapan persiapan meliputi penentuan tema,
+                      penyusunan konsep kegiatan, koordinasi dengan pemateri,
+                      persiapan administrasi dan perlengkapan, serta
+                      penyebarluasan informasi kepada mahasiswa Program Studi
+                      Pendidikan Matematika FKIP Universitas Tadulako.
                     </p>
-
                     <h4>Pelaksanaan</h4>
                     <p>
-                      Informasi mengenai pelaksanaan, capaian, dokumentasi, dan
-                      hasil kegiatan dilengkapi berdasarkan data aktual
-                      pelaksanaan seminar.
+                      Program kerja Seminar HIMAPTIKA telah dilaksanakan dengan
+                      mengangkat tema “From Idea to Impact: Membangun Kemampuan
+                      Mahasiswa dalam Menghasilkan Karya Ilmiah Berkualitas”.
+                      Kegiatan ini dilaksanakan dalam bentuk seminar edukatif
+                      yang berfokus pada peningkatan wawasan dan pemahaman
+                      mahasiswa mengenai kepenulisan ilmiah. Pelaksanaan
+                      kegiatan melibatkan pemateri yang menyampaikan materi
+                      terkait pengembangan ide dan penyusunan karya ilmiah
+                      berkualitas. Melalui kegiatan ini, mahasiswa memperoleh
+                      wawasan dan pengetahuan yang diharapkan dapat menjadi
+                      bekal dalam mengembangkan kemampuan akademik serta
+                      menghasilkan karya ilmiah yang berkualitas.
                     </p>
                   </div>
                 </article>
               </section>
-
-              <!-- 05 EVALUASI -->
               <section class="lpj-document-section" id="evaluasi">
                 <div class="lpj-document-heading">
                   <span>05</span>
                   <div>
                     <h2>Evaluasi</h2>
+                    <p>Kendala, upaya, dan hasil setiap program kerja.</p>
+                  </div>
+                </div>
+                <div class="lpj-member-group">
+                  <h3>1. Pelayanan Buku Kontrol</h3>
+                  <div class="lpj-evaluation-item">
+                    <h3>Kendala yang Dihadapi</h3>
                     <p>
-                      Evaluasi terhadap pelaksanaan tugas dan program kerja.
+                      Dalam pelaksanaan program kerja Pelayanan Buku Kontrol,
+                      kendala yang dihadapi yaitu terjadinya kesalahan pada
+                      proses pencetakan di tahap awal akibat file yang digunakan
+                      tidak sesuai, sehingga pencetakan perlu dilakukan kembali.
+                      Selain itu, terdapat keterlambatan dalam penyediaan berkas
+                      yang diperlukan untuk proses pengadaan serta masih
+                      rendahnya tingkat pembelian buku kontrol oleh mahasiswa.
+                      Kondisi tersebut menyebabkan proses penyediaan dan
+                      penjualan buku kontrol belum berjalan secara optimal.
+                    </p>
+                  </div>
+                  <div class="lpj-evaluation-item">
+                    <h3>Upaya yang Dilakukan</h3>
+                    <p>
+                      Upaya yang dilakukan untuk mengatasi kendala tersebut
+                      adalah dengan mengoptimalkan proses penyediaan buku
+                      kontrol serta meningkatkan penyebarluasan informasi kepada
+                      mahasiswa mengenai ketersediaan dan manfaat buku kontrol.
+                      Selain itu, dilakukan upaya untuk meningkatkan promosi dan
+                      penjualan agar kebutuhan mahasiswa terhadap buku kontrol
+                      dapat terpenuhi.
+                    </p>
+                  </div>
+                  <div class="lpj-evaluation-item">
+                    <h3>Hasil</h3>
+                    <p>
+                      Program kerja Pengadaan Buku Kontrol telah berhasil
+                      merealisasikan penjualan sebanyak 46 eksemplar kepada
+                      mahasiswa Program Studi Pendidikan Matematika FKIP
+                      Universitas Tadulako. Melalui program ini, HIMAPTIKA telah
+                      menyediakan fasilitas penunjang akademik yang dapat
+                      dimanfaatkan mahasiswa dalam mencatat dan memantau
+                      perkembangan proses seminar proposal, seminar hasil, serta
+                      bimbingan tugas akhir. Pelaksanaan program ini juga
+                      menjadi bentuk upaya Bidang Pelayanan Akademik dalam
+                      memenuhi kebutuhan mahasiswa serta meningkatkan kualitas
+                      pelayanan akademik di lingkungan program studi.
                     </p>
                   </div>
                 </div>
-
-                <div class="lpj-evaluation-item">
-                  <h3>Kendala yang Dihadapi</h3>
-                  <p>
-                    Dalam pelaksanaan tugas dan program kerja, terdapat beberapa
-                    kendala, di antaranya keterlambatan berkas yang dibutuhkan
-                    dalam pengadaan Buku Kontrol, tingkat pembelian yang masih
-                    rendah, serta keterbatasan pemahaman dan waktu dalam
-                    penyusunan Academic Survival Guide.
-                  </p>
+                <div class="lpj-member-group">
+                  <h3>2. HIMAPTIKA Mengajar</h3>
+                  <div class="lpj-evaluation-item">
+                    <h3>Kendala yang Dihadapi</h3>
+                    <p>
+                      Kendala yang dihadapi dalam pelaksanaan program kerja
+                      HIMAPTIKA Mengajar yaitu program kerja ini merupakan
+                      program kerja yang kembali dilaksanakan pada kepengurusan
+                      saat ini, sehingga masih diperlukan penyesuaian dan
+                      pemahaman lebih lanjut terkait konsep, teknis, serta
+                      mekanisme pelaksanaannya. Selain itu, diperlukan
+                      koordinasi dan persiapan yang matang, khususnya dalam
+                      menyesuaikan jadwal kegiatan dengan pihak sekolah serta
+                      memastikan kesiapan pelaksanaan kegiatan.
+                    </p>
+                  </div>
+                  <div class="lpj-evaluation-item">
+                    <h3>Upaya yang Dilakukan</h3>
+                    <p>
+                      Upaya yang dilakukan untuk mengatasi kendala tersebut
+                      yaitu dengan membentuk kepanitiaan guna memperjelas
+                      pembagian tugas dan tanggung jawab dalam pelaksanaan
+                      program kerja HIMAPTIKA Mengajar. Selain itu, dilakukan
+                      koordinasi dan komunikasi secara intensif antaranggota
+                      kepanitiaan, mempelajari kembali konsep serta mekanisme
+                      pelaksanaan kegiatan, dan menjalin koordinasi dengan pihak
+                      sekolah agar seluruh rangkaian kegiatan dapat dipersiapkan
+                      dan dilaksanakan dengan baik.
+                    </p>
+                  </div>
+                  <div class="lpj-evaluation-item">
+                    <h3>Hasil</h3>
+                    <p>
+                      Program kerja HIMAPTIKA Mengajar telah terlaksana dengan
+                      baik melalui kegiatan mengajar secara langsung di sekolah.
+                      Kegiatan ini menjadi salah satu bentuk kontribusi
+                      HIMAPTIKA dalam bidang pendidikan serta memberikan
+                      kesempatan kepada mahasiswa untuk berbagi ilmu,
+                      pengalaman, dan pengetahuan kepada siswa. Selain itu,
+                      kegiatan ini juga menjadi sarana bagi mahasiswa untuk
+                      mengembangkan kemampuan komunikasi, kerja sama, serta
+                      pengalaman dalam berinteraksi langsung dengan lingkungan
+                      sekolah.
+                    </p>
+                  </div>
                 </div>
-
-                <div class="lpj-evaluation-item">
-                  <h3>Upaya yang Dilakukan</h3>
-                  <p>
-                    Melakukan koordinasi antaranggota, mengupayakan pemenuhan
-                    kebutuhan pengadaan Buku Kontrol, serta menyesuaikan
-                    pelaksanaan program dengan kondisi dan kemampuan bidang.
-                    Untuk program yang belum terlaksana, diperlukan peninjauan
-                    dan perencanaan kembali.
-                  </p>
-                </div>
-
-                <div class="lpj-evaluation-item">
-                  <h3>Hasil</h3>
-                  <p>
-                    Bidang Pelayanan Akademik telah melaksanakan beberapa
-                    program kerja, di antaranya pengadaan Buku Kontrol dan
-                    HIMAPTIKA Mengajar. Pelaksanaan program memberikan
-                    pengalaman serta pembelajaran bagi anggota bidang. Sementara
-                    itu, program yang belum terlaksana menjadi bahan evaluasi
-                    untuk kepengurusan selanjutnya.
-                  </p>
+                <div class="lpj-member-group">
+                  <h3>3. Seminar HIMAPTIKA</h3>
+                  <div class="lpj-evaluation-item">
+                    <h3>Kendala yang Dihadapi</h3>
+                    <p>
+                      Kendala yang dihadapi dalam pelaksanaan program kerja
+                      Seminar HIMAPTIKA yaitu program kerja ini merupakan
+                      program kerja baru pada kepengurusan saat ini, sehingga
+                      masih diperlukan penyesuaian dalam menentukan konsep,
+                      mekanisme, serta teknis pelaksanaannya. Selain itu,
+                      diperlukan persiapan dan koordinasi yang matang dalam
+                      menentukan pemateri, menyesuaikan jadwal pelaksanaan,
+                      serta memenuhi kebutuhan teknis kegiatan agar seminar
+                      dapat terlaksana dengan baik.
+                    </p>
+                  </div>
+                  <div class="lpj-evaluation-item">
+                    <h3>Upaya yang Dilakukan</h3>
+                    <p>
+                      Upaya yang dilakukan untuk mengatasi kendala tersebut
+                      yaitu dengan melakukan perencanaan dan pematangan konsep
+                      kegiatan melalui diskusi bersama, membentuk kepanitiaan
+                      untuk memperjelas pembagian tugas dan tanggung jawab,
+                      serta melakukan koordinasi secara intensif terkait
+                      penentuan pemateri, jadwal pelaksanaan, dan kebutuhan
+                      teknis kegiatan. Selain itu, dilakukan evaluasi dan
+                      penyesuaian terhadap setiap tahapan persiapan agar
+                      pelaksanaan Seminar HIMAPTIKA dapat berjalan dengan baik
+                      dan sesuai dengan tujuan yang telah ditetapkan.
+                    </p>
+                  </div>
+                  <div class="lpj-evaluation-item">
+                    <h3>Hasil</h3>
+                    <p>
+                      Program kerja Seminar HIMAPTIKA berhasil terlaksana sesuai
+                      dengan tujuan yang telah ditetapkan. Melalui kegiatan ini,
+                      mahasiswa memperoleh tambahan wawasan dan pemahaman
+                      mengenai kepenulisan ilmiah, mulai dari pengembangan ide
+                      hingga penyusunan karya ilmiah yang berkualitas. Kegiatan
+                      ini juga memberikan ruang bagi mahasiswa untuk mendapatkan
+                      informasi dan pengetahuan baru terkait proses menghasilkan
+                      karya ilmiah. Selain itu, terlaksananya program kerja ini
+                      menjadi salah satu bentuk upaya HIMAPTIKA dalam mendukung
+                      pengembangan kemampuan akademik mahasiswa, khususnya dalam
+                      bidang kepenulisan ilmiah.
+                    </p>
+                  </div>
                 </div>
               </section>
-
-              <!-- 06 SARAN DAN REKOMENDASI -->
               <section class="lpj-document-section" id="rekomendasi">
                 <div class="lpj-document-heading">
                   <span>06</span>
                   <div>
                     <h2>Saran dan Rekomendasi</h2>
-                    <p>
-                      Masukan untuk peningkatan kinerja bidang pada periode
-                      selanjutnya.
-                    </p>
+                    <p>Masukan untuk kepengurusan selanjutnya.</p>
                   </div>
                 </div>
-
                 <div class="lpj-info-box">
                   <h3>Saran</h3>
                   <p>
-                    Diharapkan pengurus Bidang Pelayanan Akademik selanjutnya
-                    dapat meningkatkan koordinasi, memperhatikan pembagian
-                    tugas, serta menyusun perencanaan kegiatan secara lebih
-                    matang agar setiap program kerja dapat berjalan dengan baik.
+                    Diharapkan seluruh program kerja Bidang Pelayanan Akademik,
+                    baik Pelayanan Buku Kontrol, HIMAPTIKA Mengajar, maupun
+                    Seminar HIMAPTIKA, dapat terus dikembangkan dan dilaksanakan
+                    dengan persiapan yang lebih matang pada kepengurusan
+                    berikutnya. Dalam pelaksanaan Pelayanan Buku Kontrol, perlu
+                    ditingkatkan sosialisasi dan promosi kepada mahasiswa agar
+                    pemanfaatannya lebih optimal. Untuk HIMAPTIKA Mengajar,
+                    diharapkan adanya perencanaan dan koordinasi yang lebih baik
+                    dengan pihak sekolah serta pengembangan konsep kegiatan agar
+                    dapat dilaksanakan secara berkelanjutan. Sementara itu,
+                    Seminar HIMAPTIKA diharapkan dapat terus menghadirkan
+                    tema-tema yang relevan dengan kebutuhan mahasiswa, didukung
+                    oleh pemilihan pemateri yang kompeten serta publikasi yang
+                    lebih luas agar partisipasi mahasiswa semakin meningkat.
+                    Dengan demikian, setiap program kerja dapat memberikan
+                    manfaat yang lebih optimal dan berkelanjutan bagi mahasiswa.
                   </p>
-
                   <h3>Rekomendasi</h3>
                   <p>
-                    Program kerja yang telah terlaksana maupun yang belum
-                    terlaksana diharapkan dapat menjadi bahan pertimbangan bagi
-                    kepengurusan berikutnya. Perlu adanya dokumentasi dan
-                    mekanisme serah terima agar keberlanjutan program dapat
-                    terjaga.
+                    Diharapkan ketiga program kerja Bidang Pelayanan Akademik
+                    dapat terus dilanjutkan oleh kepengurusan berikutnya karena
+                    masing-masing memiliki manfaat bagi mahasiswa. Pelayanan
+                    Buku Kontrol diharapkan tetap tersedia dan disesuaikan
+                    dengan kebutuhan mahasiswa. HIMAPTIKA Mengajar juga
+                    diharapkan dapat menjadi kegiatan yang terus dilaksanakan
+                    dengan menjalin kerja sama yang baik dengan pihak sekolah.
+                    Sementara itu, Seminar HIMAPTIKA diharapkan dapat
+                    dikembangkan dengan menghadirkan pembahasan yang lebih
+                    beragam dan sesuai dengan kebutuhan mahasiswa. Selain itu,
+                    setiap program kerja yang telah dilaksanakan hendaknya dapat
+                    menjadi bahan evaluasi dan pembelajaran bagi kepengurusan
+                    selanjutnya agar pelaksanaannya dapat lebih baik dan
+                    terarah.
                   </p>
                 </div>
               </section>
-
-              <!-- 07 KEUANGAN -->
               <section class="lpj-document-section" id="keuangan">
                 <div class="lpj-document-heading">
                   <span>07</span>
@@ -1685,10 +1899,8 @@
                     <p>Rekapitulasi pemasukan dan pengeluaran.</p>
                   </div>
                 </div>
-
                 <div class="lpj-finance-group">
                   <h3>a. Pemasukan Bidang</h3>
-
                   <div class="lpj-table-wrapper">
                     <table class="lpj-table lpj-finance-table">
                       <thead>
@@ -1700,42 +1912,165 @@
                           <th>Keterangan</th>
                         </tr>
                       </thead>
-
                       <tbody>
                         <tr>
                           <td>1</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
+                          <td>Rabu, 15 Juli 2026</td>
+                          <td>Bendahara Umum</td>
+                          <td>Rp 100.000</td>
+                          <td>Pembelian bahan cetak buku kontrol</td>
                         </tr>
                         <tr>
                           <td>2</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
+                          <td>Jum’at, 7 Agustus 2026</td>
+                          <td>6 paket buku kontrol</td>
+                          <td>Rp 60.000</td>
+                          <td>Penjualan buku kontrol</td>
                         </tr>
                         <tr>
                           <td>3</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
+                          <td>Senin, 17 Agustus 2026</td>
+                          <td>3 paket buku kontrol</td>
+                          <td>Rp 30.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>4</td>
+                          <td>Selasa, 18 Agustus 2026</td>
+                          <td>3 paket buku kontrol</td>
+                          <td>Rp 30.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>5</td>
+                          <td>Kamis, 27 Agustus 2026</td>
+                          <td>3 paket buku kontrol</td>
+                          <td>Rp 30.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>6</td>
+                          <td>Senin, 31 Agustus 2026</td>
+                          <td>1 paket buku kontrol</td>
+                          <td>Rp 10.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>7</td>
+                          <td>Selasa, 1 September 2026</td>
+                          <td>2 paket buku kontrol</td>
+                          <td>Rp 20.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>8</td>
+                          <td>Kamis, 3 September 2026</td>
+                          <td>4 paket buku kontrol</td>
+                          <td>Rp 40.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>9</td>
+                          <td>Selasa, 15 September 2026</td>
+                          <td>1 paket buku kontrol</td>
+                          <td>Rp 10.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>10</td>
+                          <td>Senin, 21 September 2026</td>
+                          <td>2 paket buku kontrol</td>
+                          <td>Rp 20.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>11</td>
+                          <td>Kamis, 24 September 2026</td>
+                          <td>1 paket buku kontrol</td>
+                          <td>Rp 10.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>12</td>
+                          <td>Selasa, 29 September 2026</td>
+                          <td>2 paket buku kontrol</td>
+                          <td>Rp 20.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>13</td>
+                          <td>Senin, 5 Oktober 2026</td>
+                          <td>2 paket buku kontrol</td>
+                          <td>Rp 20.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>14</td>
+                          <td>Rabu, 7 Oktober 2026</td>
+                          <td>Bendahara Umum</td>
+                          <td>Rp 3.500.000</td>
+                          <td>Seminar HIMAPTIKA</td>
+                        </tr>
+                        <tr>
+                          <td>15</td>
+                          <td>Kamis, 8 Oktober 2026</td>
+                          <td>3 paket buku kontrol</td>
+                          <td>Rp 30.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>16</td>
+                          <td>Rabu, 23 Oktober 2026</td>
+                          <td>3 paket buku kontrol</td>
+                          <td>Rp 30.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>17</td>
+                          <td>Senin, 2 November 2026</td>
+                          <td>2 paket buku kontrol</td>
+                          <td>Rp 20.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>18</td>
+                          <td>Rabu, 4 November 2026</td>
+                          <td>2 paket buku kontrol</td>
+                          <td>Rp 20.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>19</td>
+                          <td>Kamis, 12 November 2026</td>
+                          <td>1 paket buku kontrol</td>
+                          <td>Rp 10.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>20</td>
+                          <td>Selasa, 17 November 2026</td>
+                          <td>1 paket buku kontrol</td>
+                          <td>Rp 10.000</td>
+                          <td>Penjualan buku kontrol</td>
+                        </tr>
+                        <tr>
+                          <td>21</td>
+                          <td>Jum’at, 27 November 2026</td>
+                          <td>4 paket buku kontrol</td>
+                          <td>Rp 40.000</td>
+                          <td>Penjualan buku kontrol</td>
                         </tr>
                         <tr class="lpj-finance-total-row">
                           <td colspan="3">Total</td>
-                          <td></td>
+                          <td>Rp 4.060.000</td>
                           <td></td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
                 </div>
-
                 <div class="lpj-finance-group">
                   <h3>b. Pengeluaran Bidang</h3>
-
                   <div class="lpj-table-wrapper">
                     <table class="lpj-table lpj-expense-table">
                       <thead>
@@ -1749,38 +2084,111 @@
                           <th>Jumlah</th>
                         </tr>
                       </thead>
-
                       <tbody>
                         <tr>
                           <td>1</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
+                          <td>Rabu, 15 Juli 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>HVS</td>
+                          <td>1</td>
+                          <td>19 Lembar</td>
+                          <td>Rp 9.000</td>
                         </tr>
                         <tr>
                           <td>2</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
+                          <td>Rabu, 15 Juli 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>HVS</td>
+                          <td>1</td>
+                          <td>1 Rim</td>
+                          <td>Rp 70.000</td>
                         </tr>
                         <tr>
                           <td>3</td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
-                          <td></td>
+                          <td>Rabu, 15 Juli 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>Cutter</td>
+                          <td>1</td>
+                          <td>1 Buah</td>
+                          <td>Rp 5.000</td>
+                        </tr>
+                        <tr>
+                          <td>4</td>
+                          <td>Rabu, 15 Juli 2026</td>
+                          <td>
+                            Pengembalian modal pembelian bahan buku kontrol
+                          </td>
+                          <td>-</td>
+                          <td>1</td>
+                          <td>Rp</td>
+                          <td>Rp 16.000</td>
+                        </tr>
+                        <tr>
+                          <td>5</td>
+                          <td>Jum’at, 2 Agustus 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>Kertas buffalo</td>
+                          <td>1</td>
+                          <td>100 Lembar</td>
+                          <td>Rp 65.000</td>
+                        </tr>
+                        <tr>
+                          <td>6</td>
+                          <td>Jum’at, 11 September 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>Tinta epson 003 hitam</td>
+                          <td>1</td>
+                          <td>65 ml</td>
+                          <td>Rp 115.000</td>
+                        </tr>
+                        <tr>
+                          <td>7</td>
+                          <td>Minggu, 13 September 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>Kertas buffalo</td>
+                          <td>1</td>
+                          <td>100 Lembar</td>
+                          <td>Rp 65.000</td>
+                        </tr>
+                        <tr>
+                          <td>8</td>
+                          <td>Minggu, 11 Oktober 2026</td>
+                          <td>Seminar</td>
+                          <td>Kegiatan Seminar</td>
+                          <td>1</td>
+                          <td>-</td>
+                          <td>Rp 2.610.000</td>
+                        </tr>
+                        <tr>
+                          <td>9</td>
+                          <td>Kamis, 22 Oktober 2026</td>
+                          <td>Pengembalian dana kegiatan seminar</td>
+                          <td>Seminar PKM</td>
+                          <td>-</td>
+                          <td>-</td>
+                          <td>Rp 890.000</td>
+                        </tr>
+                        <tr>
+                          <td>10</td>
+                          <td>Jum’at, 23 Oktober 2026</td>
+                          <td>Pelayanan buku kontrol</td>
+                          <td>Tinta epson 003 kuning</td>
+                          <td>1</td>
+                          <td>65 ml</td>
+                          <td>Rp 110.000</td>
+                        </tr>
+                        <tr>
+                          <td>11</td>
+                          <td>Jumat, 27 November 2026</td>
+                          <td>Penyetoran uang dari keuntungan buku kontrol</td>
+                          <td>Buku Kontrol</td>
+                          <td>-</td>
+                          <td>-</td>
+                          <td>Rp 105.000</td>
                         </tr>
                         <tr class="lpj-finance-total-row">
                           <td colspan="6">Total</td>
-                          <td></td>
+                          <td>Rp 4.060.000</td>
                         </tr>
                       </tbody>
                     </table>
@@ -1797,40 +2205,34 @@
                     <p>Bagian akhir laporan pertanggungjawaban.</p>
                   </div>
                 </div>
-
                 <div class="lpj-closing">
                   <i class="fas fa-quote-left" aria-hidden="true"></i>
-
                   <p>
                     Demikian laporan pertanggungjawaban Bidang Pelayanan
                     Akademik ini disusun sebagai bentuk pertanggungjawaban atas
                     pelaksanaan tugas dan program kerja selama masa
                     kepengurusan.
                   </p>
-
                   <p>
                     Kami menyadari bahwa dalam pelaksanaan tugas dan program
                     kerja masih terdapat kekurangan. Oleh karena itu, kritik,
                     saran, dan evaluasi sangat diharapkan sebagai bahan
                     perbaikan bagi kepengurusan selanjutnya.
                   </p>
-
                   <p>
                     Semoga laporan ini dapat menjadi bahan evaluasi sekaligus
                     pedoman dalam meningkatkan kualitas pelayanan akademik
                     HIMAPTIKA FKIP Universitas Tadulako.
                   </p>
-
                   <strong>HIMAPTIKA FKIP UNIVERSITAS TADULAKO</strong>
                 </div>
               </section>
 
-              <!-- KEMBALI -->
               <div class="lpj-bottom-action">
-                <a href="pelayanan-akademik.html" class="lpj-back-button">
-                  <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                  Kembali ke Pelayanan Akademik
-                </a>
+                <a href="pelayanan-akademik.html" class="lpj-back-button"
+                  ><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali
+                  ke Pelayanan Akademik</a
+                >
               </div>
             </div>
           </div>
@@ -1846,7 +2248,6 @@
           <p>Himpunan Mahasiswa Pendidikan Matematika</p>
           <p>FKIP Universitas Tadulako</p>
         </div>
-
         <div>
           <h3>Kontak</h3>
           <p>
@@ -1870,10 +2271,7 @@
           </p>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 HIMAPTIKA FKIP UNTAD</p>
-      </div>
+      <div class="footer-bottom"><p>© 2026 HIMAPTIKA FKIP UNTAD</p></div>
     </footer>
 
     <button
@@ -1892,14 +2290,11 @@
       (function () {
         const sections = document.querySelectorAll(".lpj-document-section");
         const links = document.querySelectorAll(".lpj-sidebar-link");
-
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
-
               links.forEach((link) => link.classList.remove("active"));
-
               const activeLink = document.querySelector(
                 `.lpj-sidebar-link[href="#${entry.target.id}"]`,
               );
@@ -1908,7 +2303,6 @@
           },
           { rootMargin: "-20% 0px -65% 0px" },
         );
-
         sections.forEach((section) => observer.observe(section));
       })();
 
@@ -1916,13 +2310,11 @@
       (function () {
         const button = document.getElementById("backToTop");
         if (!button) return;
-
         window.addEventListener(
           "scroll",
           () => button.classList.toggle("show", window.scrollY > 600),
           { passive: true },
         );
-
         button.addEventListener("click", () => {
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
@@ -1932,7 +2324,6 @@
     <!-- AUTENTIKASI DAN LOGOUT FIREBASE -->
     <script type="module">
       import { auth } from "./js/firebase.js";
-
       import {
         onAuthStateChanged,
         signOut,
@@ -1955,7 +2346,6 @@
         if (logoutButton) {
           logoutButton.addEventListener("click", async () => {
             logoutButton.disabled = true;
-
             try {
               await signOut(auth);
               window.location.replace("login.html");
