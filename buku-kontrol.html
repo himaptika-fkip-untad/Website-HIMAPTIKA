@@ -3,166 +3,593 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Pemesanan Buku Kontrol | HIMAPTIKA FKIP UNTAD</title>
+    <meta name="theme-color" content="#0d0d0a" />
+    <link rel="icon" type="image/png" href="images/logo-himaptika.png" />
 
-    <link rel="stylesheet" href="style.css" />
-    <!-- Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <style>
-      .book-order-hero {
-        padding: 80px 20px;
-        background: linear-gradient(135deg, #073b78, #147bd1);
-        color: white;
+    <link rel="stylesheet" href="style.css" />
+
+    <style id="glass-himaptika">
+      /* ============ GLASS GELAP + KUNING · SAMA DENGAN BERANDA ============ */
+      :root {
+        --accent: #fff112;
+        --on-accent: #14120a;
+        --deep: 13, 13, 10;
+        --bg: #0d0d0a;
+        --glow-1: #3a3704;
+        --glow-2: #26240a;
+        --text: #fffdf0;
+        --muted: rgba(255, 253, 240, 0.72);
+        --glass-edge: rgba(255, 255, 255, 0.28);
+        --glass: rgba(30, 28, 6, 0.45);
+        --card-edge: rgba(255, 255, 255, 0.14);
+        --blur: blur(18px) saturate(170%);
+
+        --home-ink: var(--text);
+        --home-muted: var(--muted);
+        --home-blue: var(--accent);
+        --home-blue-dark: var(--text);
+        --home-soft: transparent;
+        --home-line: var(--card-edge);
+
+        --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+        --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
       }
 
-      .book-order-hero .container {
-        max-width: 1100px;
+      body,
+      body.dark-mode {
+        position: relative;
+        color: var(--text);
+        background: var(--bg);
+        font-family: var(--font-body);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        border-radius: 50%;
+        filter: blur(100px);
+        pointer-events: none;
+      }
+      body::before {
+        width: 600px;
+        height: 600px;
+        top: -180px;
+        left: -160px;
+        background: var(--glow-1);
+        opacity: 0.9;
+      }
+      body::after {
+        width: 560px;
+        height: 560px;
+        bottom: -200px;
+        right: -160px;
+        background: var(--glow-2);
+        opacity: 0.9;
+      }
+
+      h1,
+      h2,
+      h3,
+      .brand-text h1,
+      .drawer-brand h2 {
+        font-family: var(--font-display);
+      }
+      h2,
+      h3 {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      /* ---------- Header & navbar (sama dengan beranda) ---------- */
+      :is(body, body.dark-mode) {
+        .site-header {
+          background: rgba(var(--deep), 0.55);
+          -webkit-backdrop-filter: blur(20px) saturate(180%);
+          backdrop-filter: blur(20px) saturate(180%);
+          border-bottom: 1px solid var(--glass-edge);
+          box-shadow:
+            0 10px 35px rgba(0, 0, 0, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        .brand-text h1,
+        .drawer-brand h2,
+        nav a {
+          color: var(--text);
+        }
+        .brand-text p,
+        .drawer-brand p {
+          color: var(--muted);
+        }
+        nav a {
+          border-radius: 10px;
+          transition:
+            background 0.2s ease,
+            color 0.2s ease;
+        }
+        nav a:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+        nav a.active {
+          color: var(--accent);
+          background: rgba(255, 241, 18, 0.12);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .menu-toggle span {
+          background: var(--text);
+        }
+        .logout-button {
+          background: var(--accent);
+          color: var(--on-accent);
+          border: 1px solid rgba(255, 255, 255, 0.5);
+          border-radius: 12px;
+          font-weight: 700;
+        }
+        footer {
+          background: linear-gradient(180deg, rgba(var(--deep), 0.85), #070705);
+          border-top: 1px solid var(--card-edge);
+          color: var(--muted);
+        }
+        footer h3 {
+          color: var(--accent);
+        }
+      }
+
+      /* ============ HALAMAN PEMESANAN BUKU ============ */
+      .container {
+        width: min(1160px, 100%);
+        margin-inline: auto;
+        padding-inline: 24px;
+      }
+
+      .section-label {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+      }
+
+      /* ---------- Hero ---------- */
+      .book-order-hero {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: clamp(76px, 10vw, 130px) 24px clamp(40px, 6vw, 70px);
+        background: transparent !important;
+        text-align: center;
+        perspective: 1100px;
+      }
+
+      .book-order-hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 520px;
+        height: 520px;
+        right: -190px;
+        top: -250px;
+        border: 1px solid rgba(255, 241, 18, 0.16);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 42px rgba(255, 241, 18, 0.025),
+          0 0 0 88px rgba(255, 241, 18, 0.015);
+      }
+
+      .book-order-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 680px;
         margin: auto;
       }
 
-      .book-order-hero h2 {
-        font-size: clamp(30px, 5vw, 48px);
-        margin: 15px 0;
+      .book-order-hero-content h2 {
+        margin: 18px 0;
+        color: var(--text);
+        font-size: clamp(36px, 5.4vw, 62px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
       }
 
-      .book-order-hero p {
-        max-width: 650px;
+      .book-order-hero-content > p:not(.section-label) {
+        max-width: 560px;
+        margin: 0 auto;
+        color: var(--muted);
         line-height: 1.8;
       }
 
-      .book-order-section {
-        padding: 65px 20px;
+      .book-line {
+        width: 90px;
+        height: 4px;
+        margin: 30px auto 0;
+        border-radius: 4px;
+        background: var(--accent);
+        box-shadow: 0 0 24px rgba(255, 241, 18, 0.5);
       }
 
-      .book-order-container {
-        max-width: 1000px;
-        margin: auto;
+      /* simbol kaca melayang 3D */
+      .book-symbol {
+        position: absolute;
+        z-index: 1;
+        width: clamp(70px, 10vw, 120px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 28%;
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(34px, 5vw, 60px);
+        background:
+          radial-gradient(
+            circle at 30% 25%,
+            rgba(255, 255, 255, 0.25),
+            transparent 55%
+          ),
+          var(--glass);
+        -webkit-backdrop-filter: blur(14px) saturate(170%);
+        backdrop-filter: blur(14px) saturate(170%);
+        border: 1px solid var(--glass-edge);
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.5),
+          0 0 50px rgba(255, 241, 18, 0.1),
+          inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        text-shadow:
+          0 1px 0 #d4c800,
+          0 2px 0 #b9ae00,
+          0 3px 0 #9d9400,
+          0 4px 0 #827a00,
+          0 0 24px rgba(255, 241, 18, 0.4);
+        animation: bookFloat 6s ease-in-out infinite;
+      }
+      .symbol-left {
+        top: 18%;
+        left: 8%;
+        transform: rotateX(14deg) rotateY(-18deg);
+      }
+      .symbol-right {
+        bottom: 14%;
+        right: 8%;
+        transform: rotateX(12deg) rotateY(18deg);
+        animation-delay: -3s;
+      }
+
+      @keyframes bookFloat {
+        50% {
+          translate: 0 -14px;
+        }
+      }
+
+      /* ---------- Bagian pemesanan ---------- */
+      .book-order-section {
+        padding-block: clamp(32px, 5vw, 64px) clamp(56px, 8vw, 96px);
+        background: transparent !important;
       }
 
       .book-order-grid {
         display: grid;
         grid-template-columns: 1fr 1.2fr;
-        gap: 30px;
+        gap: 24px;
         align-items: start;
       }
 
+      /* ---------- Kartu kaca ---------- */
       .book-info,
       .book-form {
-        background: var(--card-bg, #fff);
-        padding: 28px;
-        border-radius: 18px;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255, 241, 18, 0.07),
+            rgba(255, 255, 255, 0.025)
+          ),
+          var(--glass);
+        -webkit-backdrop-filter: var(--blur);
+        backdrop-filter: var(--blur);
+        border: 1px solid var(--card-edge);
+        border-radius: 20px;
+        box-shadow:
+          0 14px 40px rgba(0, 0, 0, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        padding: clamp(24px, 4vw, 34px);
+      }
+
+      .book-info {
+        position: sticky;
+        top: 110px;
       }
 
       .book-info h3,
       .book-form h3 {
-        margin-bottom: 15px;
+        margin: 10px 0 14px;
+        color: var(--text);
+      }
+      .book-info > p:not(.section-label) {
+        color: var(--muted);
+        line-height: 1.75;
       }
 
       .book-price {
-        font-size: 34px;
+        margin: 22px 0 10px;
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-size: clamp(38px, 5vw, 52px);
         font-weight: 800;
-        color: #1675cf;
-        margin: 18px 0 5px;
+        letter-spacing: -0.03em;
+        text-shadow: 0 0 28px rgba(255, 241, 18, 0.3);
       }
 
       .book-package {
         display: inline-block;
-        padding: 7px 13px;
-        background: #e8f3ff;
-        color: #1264ad;
-        border-radius: 20px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        color: var(--accent);
         font-size: 13px;
         font-weight: 700;
+        background: rgba(255, 241, 18, 0.1);
+        border: 1px solid rgba(255, 241, 18, 0.3);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
       .book-info ul {
+        margin-top: 22px;
         padding-left: 20px;
+        color: var(--muted);
         line-height: 2;
-        margin-top: 20px;
+      }
+      .book-info li::marker {
+        color: var(--accent);
       }
 
+      /* ---------- Form ---------- */
       .book-form label {
         display: block;
-        margin: 16px 0 7px;
+        margin: 18px 0 8px;
+        color: var(--text);
+        font-size: 14px;
         font-weight: 600;
       }
 
       .book-form input,
       .book-form select {
         width: 100%;
-        padding: 13px;
-        border: 1px solid #d5dce5;
-        border-radius: 9px;
+        padding: 13px 14px;
+        color: var(--text);
+        font: inherit;
         font-size: 14px;
-        background: transparent;
-        color: inherit;
+        color-scheme: dark;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--card-edge);
+        border-radius: 12px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease,
+          box-shadow 0.2s ease;
       }
-
+      .book-form input::placeholder {
+        color: rgba(255, 253, 240, 0.4);
+      }
+      .book-form select option {
+        color: #14120a;
+        background: #fffdf0;
+      }
+      .book-form input[readonly] {
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: default;
+      }
       .book-form input:focus,
       .book-form select:focus {
-        outline: 2px solid #2788df;
-        border-color: #2788df;
+        outline: none;
+        border-color: rgba(255, 241, 18, 0.6);
+        background: rgba(255, 241, 18, 0.06);
+        box-shadow: 0 0 0 3px rgba(255, 241, 18, 0.18);
+      }
+      .book-form input:user-invalid,
+      .book-form select:user-invalid {
+        border-color: #ff7a6b;
+      }
+
+      .book-note {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
       }
 
       .book-total {
-        margin-top: 22px;
-        padding: 17px;
-        background: #edf6ff;
-        border-radius: 12px;
+        margin-top: 24px;
+        padding: 18px 20px;
+        color: var(--muted);
+        background: rgba(255, 241, 18, 0.08);
+        border: 1px solid rgba(255, 241, 18, 0.28);
+        border-radius: 16px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
       }
-
       .book-total strong {
         display: block;
-        font-size: 25px;
-        color: #1264ad;
-        margin-top: 5px;
+        margin: 4px 0;
+        color: var(--accent);
+        font-family: var(--font-display);
+        font-size: 28px;
       }
 
       .book-submit {
         width: 100%;
-        margin-top: 20px;
-        padding: 14px;
-        border: none;
-        border-radius: 10px;
-        background: #147bd1;
-        color: white;
-        font-weight: 700;
+        margin-top: 22px;
+        padding: 15px;
+        color: var(--on-accent);
+        font: inherit;
         font-size: 15px;
+        font-weight: 700;
         cursor: pointer;
+        background: var(--accent);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(255, 241, 18, 0.18);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .book-submit:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 38px rgba(255, 241, 18, 0.3);
+      }
+      .book-submit:focus-visible {
+        outline: 3px solid rgba(255, 241, 18, 0.5);
+        outline-offset: 3px;
+      }
+      .book-submit:disabled {
+        opacity: 0.6;
+        cursor: wait;
       }
 
-      .book-submit:hover {
-        background: #075ca8;
-      }
-
-      .book-note {
-        font-size: 13px;
-        color: #777;
+      /* pesan status setelah kirim */
+      .book-status {
+        margin-top: 16px;
+        padding: 14px 16px;
+        font-size: 14px;
         line-height: 1.7;
-        margin-top: 15px;
+        border-radius: 12px;
+        border: 1px solid var(--card-edge);
+      }
+      .book-status[hidden] {
+        display: none;
+      }
+      .book-status.success {
+        color: var(--text);
+        background: rgba(255, 241, 18, 0.1);
+        border-color: rgba(255, 241, 18, 0.4);
+      }
+      .book-status.error {
+        color: #ffd2cc;
+        background: rgba(255, 122, 107, 0.12);
+        border-color: rgba(255, 122, 107, 0.5);
       }
 
-      @media (max-width: 750px) {
+      /* ---------- Footer & tombol naik ---------- */
+      .footer-content {
+        gap: 40px;
+      }
+      .footer-content p {
+        display: flex;
+        align-items: center;
+      }
+      .ico {
+        width: 1.1em;
+        height: 1.1em;
+        flex-shrink: 0;
+        margin-right: 8px;
+        color: var(--accent);
+      }
+
+      /* ---------- HP ---------- */
+      @media (max-width: 850px) {
         .book-order-grid {
           grid-template-columns: 1fr;
         }
+        .book-info {
+          position: static;
+        }
+        .symbol-left {
+          top: 6%;
+          left: 3%;
+        }
+        .symbol-right {
+          bottom: 4%;
+          right: 3%;
+        }
+      }
 
+      @media (max-width: 560px) {
         .book-order-hero {
-          padding: 55px 20px;
+          padding: 68px 20px 40px;
+        }
+        .book-symbol {
+          opacity: 0.55;
+        }
+        .container {
+          padding-inline: 20px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .book-symbol {
+          animation: none !important;
+        }
+        .book-submit {
+          transition: none;
+        }
+      }
+
+      @supports not (
+        (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+      ) {
+        :is(body, body.dark-mode)
+          :is(.site-header, .book-info, .book-form, .book-symbol) {
+          background: #1b1907;
         }
       }
     </style>
   </head>
 
-  <body>
+  <body class="halaman-pemesanan-buku">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol
+        id="i-pin"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol
+        id="i-mail"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="3" />
+        <path d="m3 7 9 6 9-6" />
+      </symbol>
+      <symbol
+        id="i-insta"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <!-- ================= HEADER ================= -->
     <header class="site-header">
       <button
         class="menu-toggle"
@@ -178,7 +605,6 @@
 
       <div class="brand">
         <img src="images/logo himaptika.png" alt="Logo HIMAPTIKA" />
-
         <div class="brand-text">
           <h1>HIMAPTIKA</h1>
           <p>FKIP UNIVERSITAS TADULAKO</p>
@@ -188,7 +614,6 @@
       <nav id="mainNav">
         <div class="drawer-brand">
           <img src="images/logo himaptika.png" alt="Logo HIMAPTIKA" />
-
           <div>
             <h2>HIMAPTIKA</h2>
             <p>FKIP UNIVERSITAS TADULAKO</p>
@@ -197,187 +622,269 @@
 
         <a href="index.html">Beranda</a>
         <a href="tentang.html">Tentang</a>
-        <a href="divisi.html" class="active">Divisi & Program Kerja</a>
+        <a href="struktur-pengurus.html">Struktur Pengurus</a>
+        <a href="divisi.html" class="active">Divisi &amp; Program Kerja</a>
         <a href="informasi.html">Informasi</a>
         <a href="agenda.html">Agenda</a>
         <a href="kontak.html">Kontak</a>
 
-        <button id="darkModeToggle" class="dark-mode-toggle" type="button">
-          🌙
+        <button id="logoutButton" class="logout-button" type="button">
+          Logout
         </button>
       </nav>
     </header>
 
-    <section class="book-order-hero">
-      <div class="container">
-        <p>PELAYANAN AKADEMIK HIMAPTIKA</p>
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="book-order-hero">
+        <div class="book-symbol symbol-left" aria-hidden="true">∑</div>
+        <div class="book-symbol symbol-right" aria-hidden="true">3</div>
 
-        <h2>Pemesanan Buku Kontrol</h2>
+        <div class="book-order-hero-content">
+          <p class="section-label">PELAYANAN AKADEMIK HIMAPTIKA</p>
 
-        <p>
-          Dapatkan Buku Kontrol HIMAPTIKA sebagai media pendukung pencatatan dan
-          pemantauan kegiatan akademik mahasiswa Pendidikan Matematika.
-        </p>
-      </div>
-    </section>
+          <h2>Pemesanan<br />Buku Kontrol.</h2>
 
-    <section class="book-order-section">
-      <div class="book-order-container">
-        <div class="book-order-grid">
-          <div class="book-info">
-            <p class="section-label">PRODUK HIMAPTIKA</p>
+          <p>
+            Dapatkan Buku Kontrol HIMAPTIKA sebagai media pendukung pencatatan
+            dan pemantauan kegiatan akademik mahasiswa Pendidikan Matematika.
+          </p>
 
-            <h3>Buku Kontrol HIMAPTIKA</h3>
+          <div class="book-line"></div>
+        </div>
+      </section>
 
-            <p>
-              Satu paket Buku Kontrol berisi tiga buku untuk mendukung kebutuhan
-              akademik mahasiswa.
-            </p>
+      <!-- ================= PEMESANAN ================= -->
+      <section class="book-order-section">
+        <div class="container">
+          <div class="book-order-grid">
+            <!-- INFO PRODUK -->
+            <div class="book-info">
+              <p class="section-label">PRODUK HIMAPTIKA</p>
 
-            <div class="book-price">Rp10.000</div>
+              <h3>Buku Kontrol HIMAPTIKA</h3>
 
-            <span class="book-package"> 1 PAKET = 3 BUKU </span>
-
-            <ul>
-              <li>Harga Rp10.000 per paket.</li>
-              <li>Isi setiap paket 3 buku.</li>
-              <li>Pembayaran transfer atau tunai.</li>
-            </ul>
-          </div>
-
-          <div class="book-form">
-            <p class="section-label">FORMULIR</p>
-
-            <h3>Formulir Pemesanan</h3>
-
-            <form id="bookOrderForm">
-              <label for="nama">Nama Lengkap</label>
-              <input
-                type="text"
-                id="nama"
-                required
-                placeholder="Masukkan nama lengkap"
-              />
-
-              <label for="nim">NIM</label>
-              <input type="text" id="nim" required placeholder="Masukkan NIM" />
-
-              <label for="angkatan">Angkatan</label>
-              <select id="angkatan" required>
-                <option value="">Pilih angkatan</option>
-                <option>2022</option>
-                <option>2023</option>
-                <option>2024</option>
-                <option>2025</option>
-                <option>2026</option>
-              </select>
-
-              <label for="whatsapp">Nomor WhatsApp</label>
-              <input
-                type="tel"
-                id="whatsapp"
-                required
-                placeholder="Contoh: 628xxxxxxxxxx"
-              />
-
-              <label>Jumlah Paket</label>
-              <input type="text" value="1 Paket (3 Buku)" readonly />
-
-              <label for="pembayaran">Metode Pembayaran</label>
-              <select id="pembayaran" required>
-                <option value="">Pilih pembayaran</option>
-                <option value="Transfer">Transfer</option>
-                <option value="Tunai">Tunai</option>
-              </select>
-              <label for="tanggalPengambilan">
-                Tanggal Pengambilan yang Diinginkan
-              </label>
-
-              <input type="date" id="tanggalPengambilan" required />
-
-              <small class="book-note">
-                Tanggal pilihan akan dikonfirmasi oleh pengurus HIMAPTIKA.
-              </small>
-
-              <div class="book-total">
-                <span>Total Pembayaran</span>
-                <strong>Rp10.000</strong>
-                <small>1 paket berisi 3 buku</small>
-              </div>
-
-              <button type="submit" class="book-submit">Kirim Pemesanan</button>
-
-              <p class="book-note">
-                Jadwal pengambilan akan diinformasikan oleh pengurus Pelayanan
-                Akademik HIMAPTIKA.
+              <p>
+                Satu paket Buku Kontrol berisi tiga buku untuk mendukung
+                kebutuhan akademik mahasiswa.
               </p>
-            </form>
+
+              <div class="book-price">Rp10.000</div>
+
+              <span class="book-package">1 PAKET = 3 BUKU</span>
+
+              <ul>
+                <li>Harga Rp10.000 per paket.</li>
+                <li>Isi setiap paket 3 buku.</li>
+                <li>Pembayaran transfer atau tunai.</li>
+              </ul>
+            </div>
+
+            <!-- FORMULIR -->
+            <div class="book-form">
+              <p class="section-label">FORMULIR</p>
+
+              <h3>Formulir Pemesanan</h3>
+
+              <form id="bookOrderForm" novalidate>
+                <label for="nama">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="nama"
+                  required
+                  autocomplete="name"
+                  placeholder="Masukkan nama lengkap"
+                />
+
+                <label for="nim">NIM</label>
+                <input
+                  type="text"
+                  id="nim"
+                  required
+                  inputmode="numeric"
+                  placeholder="Masukkan NIM"
+                />
+
+                <label for="angkatan">Angkatan</label>
+                <select id="angkatan" required>
+                  <option value="">Pilih angkatan</option>
+                  <option>2022</option>
+                  <option>2023</option>
+                  <option>2024</option>
+                  <option>2025</option>
+                  <option>2026</option>
+                </select>
+
+                <label for="whatsapp">Nomor WhatsApp</label>
+                <input
+                  type="tel"
+                  id="whatsapp"
+                  required
+                  inputmode="tel"
+                  autocomplete="tel"
+                  pattern="(\+?62|0)8[0-9]{8,12}"
+                  placeholder="Contoh: 081234567890"
+                  title="Gunakan nomor WhatsApp aktif, diawali 08 atau 628"
+                />
+
+                <label for="jumlah">Jumlah Paket</label>
+                <input
+                  type="text"
+                  id="jumlah"
+                  value="1 Paket (3 Buku)"
+                  readonly
+                />
+
+                <label for="pembayaran">Metode Pembayaran</label>
+                <select id="pembayaran" required>
+                  <option value="">Pilih pembayaran</option>
+                  <option value="Transfer">Transfer</option>
+                  <option value="Tunai">Tunai</option>
+                </select>
+
+                <label for="tanggalPengambilan">
+                  Tanggal Pengambilan yang Diinginkan
+                </label>
+                <input type="date" id="tanggalPengambilan" required />
+
+                <small class="book-note">
+                  Tanggal pilihan akan dikonfirmasi oleh pengurus HIMAPTIKA.
+                </small>
+
+                <div class="book-total">
+                  <span>Total Pembayaran</span>
+                  <strong>Rp10.000</strong>
+                  <small>1 paket berisi 3 buku</small>
+                </div>
+
+                <button type="submit" class="book-submit">
+                  Kirim Pemesanan
+                </button>
+
+                <div
+                  id="bookStatus"
+                  class="book-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></div>
+
+                <p class="book-note">
+                  Jadwal pengambilan akan diinformasikan oleh pengurus Pelayanan
+                  Akademik HIMAPTIKA.
+                </p>
+              </form>
+            </div>
           </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+      <div class="footer-content">
+        <div>
+          <h3>HIMAPTIKA</h3>
+          <p>Himpunan Mahasiswa Pendidikan Matematika</p>
+          <p>FKIP Universitas Tadulako</p>
+        </div>
+
+        <div>
+          <h3>Kontak</h3>
+          <p>
+            <svg class="ico"><use href="#i-pin" /></svg>Sekretariat himaptika,
+            FKIP Universitas Tadulako, Palu
+          </p>
+          <p>
+            <svg class="ico"><use href="#i-mail" /></svg
+            ><a href="mailto:Untadhimaptika@gmail.com"
+              >Untadhimaptika@gmail.com</a
+            >
+          </p>
+          <p>
+            <svg class="ico"><use href="#i-insta" /></svg>
+            <a
+              href="https://www.instagram.com/himaptikafkipuntad"
+              target="_blank"
+              rel="noopener noreferrer"
+              >@himaptikafkipuntad</a
+            >
+          </p>
         </div>
       </div>
-    </section>
 
-    <footer>
-      <div class="container">
-        <div class="footer-content">
-          <div>
-            <h3>HIMAPTIKA</h3>
-            <p>
-              Himpunan Mahasiswa Pendidikan Matematika FKIP Universitas
-              Tadulako.
-            </p>
-          </div>
-
-          <div>
-            <p>© 2026 HIMAPTIKA FKIP UNTAD</p>
-          </div>
-        </div>
+      <div class="footer-bottom">
+        <p>© 2026 HIMAPTIKA FKIP UNTAD</p>
       </div>
     </footer>
 
+    <button
+      id="backToTop"
+      class="back-to-top"
+      type="button"
+      aria-label="Kembali ke atas"
+    >
+      ↑
+    </button>
+
     <script src="script.js"></script>
 
+    <!-- ================= FORM → GOOGLE FORM ================= -->
     <script>
       const GOOGLE_FORM_URL =
         "https://docs.google.com/forms/d/e/1FAIpQLSeprkXCkKqpQneM1AuKXMQ99xI8nixmw6M571aAEdMmzcVKUA/formResponse";
 
+      // Isi dengan entry ID pertanyaan tanggal di Google Form, contoh:
+      // "entry.123456789". Kosongkan jika belum ada pertanyaannya.
+      const TANGGAL_ENTRY = "";
+
       const form = document.getElementById("bookOrderForm");
+      const status = document.getElementById("bookStatus");
+      const tanggal = document.getElementById("tanggalPengambilan");
+
+      // Tanggal pengambilan tidak boleh sebelum hari ini
+      const hariIni = new Date();
+      hariIni.setMinutes(hariIni.getMinutes() - hariIni.getTimezoneOffset());
+      tanggal.min = hariIni.toISOString().split("T")[0];
+
+      // 0812... atau +62812... → 62812...
+      function normalisasiWA(nilai) {
+        let nomor = nilai.replace(/[^\d]/g, "");
+        if (nomor.startsWith("0")) nomor = "62" + nomor.slice(1);
+        return nomor;
+      }
+
+      function tampilkanStatus(jenis, pesan) {
+        status.hidden = false;
+        status.className = "book-status " + jenis;
+        status.textContent = pesan;
+      }
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
         const tombol = form.querySelector('button[type="submit"]');
         const data = new URLSearchParams();
 
-        data.append(
-          "entry.65041722",
-          document.getElementById("nama").value.trim(),
-        );
-
-        data.append(
-          "entry.760836867",
-          document.getElementById("nim").value.trim(),
-        );
-
-        data.append(
-          "entry.1854510500",
-          document.getElementById("angkatan").value,
-        );
-
-        data.append(
-          "entry.1483806982",
-          document.getElementById("whatsapp").value.trim(),
-        );
-
+        data.append("entry.65041722", form.nama.value.trim());
+        data.append("entry.760836867", form.nim.value.trim());
+        data.append("entry.1854510500", form.angkatan.value);
+        data.append("entry.1483806982", normalisasiWA(form.whatsapp.value));
         data.append("entry.804371959", "1");
+        data.append("entry.1275582962", form.pembayaran.value);
 
-        data.append(
-          "entry.1275582962",
-          document.getElementById("pembayaran").value,
-        );
+        if (TANGGAL_ENTRY) {
+          data.append(TANGGAL_ENTRY, tanggal.value);
+        }
 
         tombol.disabled = true;
         tombol.textContent = "Mengirim pemesanan...";
+        status.hidden = true;
 
         try {
           await fetch(GOOGLE_FORM_URL, {
@@ -389,17 +896,83 @@
             body: data,
           });
 
-          alert(
-            "Permintaan pemesanan telah dikirim. " +
-              "Silakan periksa Google Sheets.",
+          tampilkanStatus(
+            "success",
+            "Pemesanan terkirim. Pengurus akan menghubungi lewat WhatsApp untuk konfirmasi jadwal pengambilan.",
           );
-
           form.reset();
         } catch (error) {
-          alert("Pengiriman gagal. Silakan coba kembali.");
+          tampilkanStatus(
+            "error",
+            "Pemesanan gagal terkirim. Periksa koneksi internet lalu coba lagi.",
+          );
         } finally {
           tombol.disabled = false;
           tombol.textContent = "Kirim Pemesanan";
+        }
+      });
+    </script>
+
+    <script>
+      // --- Tombol kembali ke atas ---
+      (function () {
+        const button = document.getElementById("backToTop");
+        if (!button) return;
+
+        window.addEventListener(
+          "scroll",
+          () => button.classList.toggle("show", window.scrollY > 600),
+          { passive: true },
+        );
+
+        button.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      })();
+    </script>
+
+    <!-- AUTENTIKASI DAN LOGOUT FIREBASE -->
+    <script type="module">
+      import { auth } from "./js/firebase.js";
+
+      import {
+        onAuthStateChanged,
+        signOut,
+      } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+
+      document.documentElement.style.visibility = "hidden";
+
+      const authTimeout = setTimeout(() => {
+        document.documentElement.style.visibility = "visible";
+        document.body.innerHTML =
+          '<p style="padding:48px 24px;text-align:center;font-family:sans-serif;color:#fffdf0;">' +
+          "Halaman gagal dimuat. Periksa koneksi internet lalu " +
+          '<a href="" style="color:#fff112">muat ulang</a>.</p>';
+      }, 8000);
+
+      onAuthStateChanged(auth, (user) => {
+        clearTimeout(authTimeout);
+        const logoutButton = document.getElementById("logoutButton");
+
+        if (logoutButton) {
+          logoutButton.addEventListener("click", async () => {
+            logoutButton.disabled = true;
+
+            try {
+              await signOut(auth);
+              window.location.replace("login.html");
+            } catch (error) {
+              console.error("Gagal logout:", error);
+              logoutButton.disabled = false;
+              alert("Logout gagal. Coba lagi.");
+            }
+          });
+        }
+
+        if (user) {
+          document.documentElement.style.visibility = "visible";
+        } else {
+          window.location.replace("login.html");
         }
       });
     </script>
