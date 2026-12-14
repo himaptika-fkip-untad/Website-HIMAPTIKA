@@ -16,6 +16,8 @@
       content="Website resmi HIMAPTIKA FKIP Universitas Tadulako, Himpunan Mahasiswa Pendidikan Matematika. Agenda kegiatan, jadwal seminar, dan pelayanan akademik."
     />
     <meta name="theme-color" content="#0d0d0a" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="icon" type="images/png" href="images/logo himaptika.png" />
 
     <meta property="og:type" content="website" />
@@ -27,9 +29,9 @@
     <!-- og:image HARUS alamat lengkap (https://...), bukan alamat relatif -->
     <meta
       property="og:images"
-      content="https://GANTI_DOMAIN_KAMU/images/logo himaptika.png"
+      content="https://Himaptika.web.id/images/logo himaptika.png"
     />
-    <meta property="og:url" content="https://GANTI_DOMAIN_KAMU/" />
+    <meta property="og:url" content="https://himaptika.web.id/" />
 
     <script>
       document.documentElement.style.visibility = "hidden";
@@ -2413,6 +2415,13 @@
 
         start();
       })();
+    </script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js");
+        });
+      }
     </script>
   </body>
 </html>
